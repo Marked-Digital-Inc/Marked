@@ -289,7 +289,7 @@ export const WORK: WorkItem[] = [
   },
   {
     // Placeholder, not a real engagement: no href, so it links nowhere.
-    title: "HALCYON",
+    title: "R&R Renovations",
     industry: "Home & Lifestyle",
     tags: ["MENA", "Lifecycle & retention", "Paid + organic"],
     metric: "+168% AOV",
