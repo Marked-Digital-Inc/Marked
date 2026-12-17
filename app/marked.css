@@ -3971,10 +3971,11 @@ a.abt-tile--ig:hover img {
 .pg-frame {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  /* Components are shown on the site's off-white, here and full screen
+     (.pg-fs-stage), inside a hairline accent stroke. */
+  border: 1px solid #1fa85f;
   border-radius: 24px;
-  /* Components are shown on white, here and full screen (.pg-fs-stage). */
-  background: #ffffff;
+  background: #f3f5f2;
   container-type: size;
 }
 .pg-empty {
@@ -4022,7 +4023,7 @@ a.abt-tile--ig:hover img {
 .pg-fs-stage {
   position: absolute;
   inset: 0;
-  background: #ffffff;
+  background: #f3f5f2;
   container-type: size;
 }
 .pg-fs-bar {
@@ -4178,7 +4179,9 @@ a.abt-tile--ig:hover img {
   min-height: calc(30% + 1px);
   padding: 24px 76px 24px 30px;
   overflow: hidden;
-  background: #f3f5f2;
+  /* White, not the site's #f3f5f2: the Playground stage is #f3f5f2, and the
+     panel would melt into it. */
+  background: #ffffff;
   transform: translateY(101%);
   transition: transform 0.35s cubic-bezier(0.5, 0, 0.75, 0);
 }
