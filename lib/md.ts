@@ -4,14 +4,13 @@ export const MD = {
   brand: "Marked",
   brandFull: "Marked Digital",
   // Rendered in this order by every desktop nav and the mobile drawer.
-  nav: ["Services", "Work", "Approach", "Stack", "About"],
+  nav: ["Services", "Work", "Approach", "Stack", "About", "Playground"],
   cta: "Book a strategy call",
   // Every "Book a strategy call" button across the site points here — the
   // booking page, which embeds the Google Calendar appointment scheduler.
   ctaHref: "/book",
 
   hero: {
-    eyebrow: "Global growth, engineered",
     h1: ["Make your mark", "in any market."],
     sub: "Marked Digital is the growth partner for e-commerce brands going global. International expansion, AI-run advertising, and conversion-built sites, operated as one compounding system.",
   },
@@ -172,13 +171,14 @@ export const MD = {
   },
 };
 
-// Nav destinations. "Approach", "Stack" and "About" are real routes; the
+// Nav destinations. "Approach", "Stack", "About" and "Playground" are real routes; the
 // remaining nav items (Services, Work) are sections of the homepage, reached
 // via hash anchors that match the section ids set in home-signal.tsx.
 export function navHref(n: string): string {
   if (n === "Approach") return "/approach";
   if (n === "Stack") return "/stack";
   if (n === "About") return "/about";
+  if (n === "Playground") return "/playground";
   return "/#" + n.toLowerCase();
 }
 
@@ -293,7 +293,11 @@ export const WORK: WorkItem[] = [
     industry: "Home & Lifestyle",
     tags: ["MENA", "Lifecycle & retention", "Paid + organic"],
     metric: "+168% AOV",
-    bg: "radial-gradient(90% 120% at 78% 82%, rgba(39,190,110,0.2), transparent 60%), radial-gradient(80% 70% at 12% 0%, rgba(31,168,95,0.1), transparent 60%), linear-gradient(150deg, #141614 0%, #0A0B0A 70%)",
+    // Cedar backyard studio under a dark vignette, 0.82 behind the copy and
+    // 0.62 at the edges, the same stops as Casa Nina's: both photos are bright
+    // daylight shots with a pale sky. Retune both stops together if the photo
+    // changes.
+    bg: "radial-gradient(75% 65% at 50% 50%, rgba(10,11,10,0.82), rgba(10,11,10,0.62)), url(/work/rr-renovations/card.webp) center / cover no-repeat, #0A0B0A",
   },
 ];
 

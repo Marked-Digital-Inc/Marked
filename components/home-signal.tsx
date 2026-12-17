@@ -32,7 +32,7 @@ function Nav() {
           </Link>
         ))}
       </nav>
-      {/* ≤760px the link row above and the bar CTA are hidden, and MobileMenu's
+      {/* ≤900px the link row above and the bar CTA are hidden, and MobileMenu's
           hamburger takes over at the right end of the bar. */}
       <div className="mk-nav-right">
         <NavCta />
@@ -51,23 +51,6 @@ function Hero() {
     <div className="sg-hero-shell">
       <ScrollGlobe />
       <header className="sg-wrap sg-hero" style={{ paddingTop: 100, paddingBottom: 64 }}>
-      <div
-        className="reveal"
-        style={{
-          position: "relative",
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 9,
-          marginBottom: 30,
-          padding: "7px 14px 7px 11px",
-          borderRadius: 999,
-          border: `1px solid ${C.line}`,
-          background: "rgba(255,255,255,.025)",
-        }}
-      >
-        <span style={{ width: 7, height: 7, borderRadius: 9, background: C.accent }}></span>
-        <span style={{ color: C.muted, fontSize: 13.5, letterSpacing: "0.02em", fontWeight: 500 }}>{h.eyebrow}</span>
-      </div>
       <h1 className="sg-h1 reveal d1" style={{ position: "relative", fontWeight: 700, margin: 0, maxWidth: 1000 }}>
         {h.h1[0]}
         <br />

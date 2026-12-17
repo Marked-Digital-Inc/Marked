@@ -124,14 +124,14 @@
 }
 /* ---- nav CTA (NavCta in components/site-nav.tsx) ----
    Compact sizing for the bar, doubled with the button classes so it out-weighs
-   .sg-btn / .stk-btn regardless of source order. Desktop only — ≤760px the bar
+   .sg-btn / .stk-btn regardless of source order. Desktop only — ≤900px the bar
    CTA is hidden and the drawer carries it. */
 .sg-btn.mk-nav-cta,
 .stk-btn.mk-nav-cta {
   padding: 9px 17px;
   font-size: 14px;
 }
-/* ---- hamburger (≤760px, where the desktop link row is hidden) ---- */
+/* ---- hamburger (≤900px, where the desktop link row is hidden) ---- */
 .mk-burger {
   display: none;
   align-items: center;
@@ -2955,8 +2955,17 @@
    right, which the row's own space-between already gives us. The bar CTA is
    hidden here rather than dropped from the markup, so the five page navs that
    render NavCta stay untouched; it lives on in the drawer (.mk-drawer-cta),
-   which is where the CTA belongs once the menu is a menu. */
-@media (max-width: 760px) {
+   which is where the CTA belongs once the menu is a menu. 900px, not the
+   phone-only 760px it used to be: with six links (Playground joined) the row
+   no longer fits beside the logo and CTA below ~900px, even at the tightened
+   gap below. */
+@media (max-width: 1080px) {
+  .sg-nav-links,
+  .stk-nav-links {
+    gap: 22px;
+  }
+}
+@media (max-width: 900px) {
   .sg-nav-links,
   .stk-nav-links {
     display: none;
@@ -3860,5 +3869,200 @@ a.abt-tile--ig:hover img {
   }
   .ftr-brand {
     grid-column: 1 / -1;
+  }
+}
+
+/* ------------------------------------------------ playground (/playground) */
+/* components/playground-page.tsx. One section per component: header row
+   (title, description, tags, Full screen button) over a live preview frame.
+   The frame is a size container, so a component can use container queries
+   (cqw/cqh, @container) and look right both here and full screen. */
+.pg-hero {
+  padding-top: 76px;
+  padding-bottom: 28px;
+}
+.pg-eyebrow {
+  margin: 0;
+  color: #8e948c;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.pg-h1 {
+  max-width: 720px;
+  margin: 22px 0 0;
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+.pg-sub {
+  max-width: 560px;
+  margin: 20px 0 0;
+  color: #8e948c;
+  font-size: 17.5px;
+  line-height: 1.6;
+}
+.pg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+.pg-chip {
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 999px;
+  color: #8e948c;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s, border-color 0.2s;
+}
+.pg-chip:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #f3f5f2;
+}
+.pg-list {
+  padding-bottom: 110px;
+}
+.pg-cat {
+  scroll-margin-top: 88px;
+}
+.pg-item {
+  padding-top: 64px;
+  scroll-margin-top: 64px;
+}
+.pg-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 26px;
+}
+.pg-item-title {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.pg-item-desc {
+  margin: 10px 0 0;
+  color: #c9cec7;
+  font-size: 17px;
+}
+.pg-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 14px;
+}
+.pg-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #8e948c;
+  font-size: 14.5px;
+}
+.sg-btn.pg-full-btn {
+  flex: none;
+  padding: 10px 18px;
+  font-size: 14.5px;
+}
+.pg-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 24px;
+  background: #0f110f;
+  container-type: size;
+}
+.pg-empty {
+  padding: 72px 32px;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  text-align: center;
+}
+.pg-empty-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+.pg-empty-sub {
+  margin: 8px 0 0;
+  color: #8e948c;
+  font-size: 15px;
+}
+@media (max-width: 720px) {
+  .pg-hero {
+    padding-top: 56px;
+  }
+  .pg-item {
+    padding-top: 52px;
+  }
+  /* Button drops under the copy rather than squeezing beside it. */
+  .pg-item-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  /* Preview frames cap at most of a phone screen so the page still scrolls
+     between them; the inline height from the registry wins above this. */
+  .pg-frame {
+    max-height: 78svh;
+    border-radius: 18px;
+  }
+}
+
+/* ---- full-screen view (/playground/<slug>) ---- */
+.pg-fs {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+.pg-fs-stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.pg-fs-bar {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  background: rgba(8, 9, 8, 0.55);
+  backdrop-filter: blur(20px) saturate(150%);
+  font-size: 14px;
+  font-weight: 600;
+}
+.pg-fs-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  transition: background 0.2s;
+}
+.pg-fs-back:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.pg-fs-kbd {
+  padding: 2px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  color: #8e948c;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+@media (hover: none) {
+  .pg-fs-kbd {
+    display: none;
   }
 }
