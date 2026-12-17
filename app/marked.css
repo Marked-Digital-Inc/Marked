@@ -3877,6 +3877,19 @@ a.abt-tile--ig:hover img {
    (title, description, tags, Full screen button) over a live preview frame.
    The frame is a size container, so a component can use container queries
    (cqw/cqh, @container) and look right both here and full screen. */
+/* Desktop only. The Playground reads best at 80%: type, frames and components were all a
+   size too big at 100%. CSS zoom scales the whole block, so the component
+   inside a frame shrinks with it and its own container maths still holds.
+   --maxw is divided by the zoom so the column keeps the visual width it has
+   when the browser itself is zoomed to 80% (a wider CSS viewport). The bar
+   and footer sit outside, so they match every other page. */
+@media (min-width: 1024px) {
+  .pg-zoom {
+    --pg-zoom: 0.8;
+    --maxw: calc(clamp(1080px, 90vw, 1680px) / var(--pg-zoom));
+    zoom: var(--pg-zoom);
+  }
+}
 .pg-hero {
   padding-top: 76px;
   padding-bottom: 28px;
