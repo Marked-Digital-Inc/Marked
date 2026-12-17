@@ -4,7 +4,7 @@ export const MD = {
   brand: "Marked",
   brandFull: "Marked Digital",
   // Rendered in this order by every desktop nav and the mobile drawer.
-  nav: ["Services", "Work", "Approach", "Stack", "About"],
+  nav: ["Services", "Work", "Approach", "Stack", "About", "Playground"],
   cta: "Book a strategy call",
   // Every "Book a strategy call" button across the site points here — the
   // booking page, which embeds the Google Calendar appointment scheduler.
@@ -172,13 +172,14 @@ export const MD = {
   },
 };
 
-// Nav destinations. "Approach", "Stack" and "About" are real routes; the
+// Nav destinations. "Approach", "Stack", "About" and "Playground" are real routes; the
 // remaining nav items (Services, Work) are sections of the homepage, reached
 // via hash anchors that match the section ids set in home-signal.tsx.
 export function navHref(n: string): string {
   if (n === "Approach") return "/approach";
   if (n === "Stack") return "/stack";
   if (n === "About") return "/about";
+  if (n === "Playground") return "/playground";
   return "/#" + n.toLowerCase();
 }
 

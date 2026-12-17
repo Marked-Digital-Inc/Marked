@@ -32,7 +32,7 @@ function Nav() {
           </Link>
         ))}
       </nav>
-      {/* ≤760px the link row above and the bar CTA are hidden, and MobileMenu's
+      {/* ≤900px the link row above and the bar CTA are hidden, and MobileMenu's
           hamburger takes over at the right end of the bar. */}
       <div className="mk-nav-right">
         <NavCta />

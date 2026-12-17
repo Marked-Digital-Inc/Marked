@@ -5,12 +5,12 @@
 // the two parts that have to behave identically everywhere:
 //
 //   NavCta     the pill CTA, with a shorter label on phones
-//   MobileMenu the hamburger button plus its drawer, ≤760px only
+//   MobileMenu the hamburger button plus its drawer, ≤900px only
 //
-// Below 760px the desktop link row (.sg-nav-links / .stk-nav-links) is hidden by
+// Below 900px the desktop link row (.sg-nav-links / .stk-nav-links) is hidden by
 // marked.css; the drawer is what replaces it. The bar CTA is hidden there too —
 // the drawer carries it instead — leaving the bar as logo left, burger right
-// (see the ≤760px block in marked.css).
+// (see the ≤900px block in marked.css).
 
 import React from "react";
 import { createPortal } from "react-dom";
@@ -31,13 +31,14 @@ function activeItem(pathname: string | null): string | null {
   if (pathname === "/approach") return "Approach";
   if (pathname === "/stack") return "Stack";
   if (pathname === "/about") return "About";
+  if (pathname.startsWith("/playground")) return "Playground";
   if (pathname.startsWith("/work")) return "Work";
   return null;
 }
 
 /** The nav's pill CTA. `className` picks the page's button flavour
  *  (.sg-btn .sg-btn--p everywhere except the stack page's .stk-btn); the compact
- *  nav sizing lives in .mk-nav-cta, which also hides it ≤760px — on phones the
+ *  nav sizing lives in .mk-nav-cta, which also hides it ≤900px — on phones the
  *  drawer's own CTA takes over. */
 export function NavCta({ className, current }: { className?: string; current?: boolean }) {
   return (
