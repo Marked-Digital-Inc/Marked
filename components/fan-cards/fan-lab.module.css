@@ -276,7 +276,26 @@
 }
 
 .actions {
+  display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.exportBtn {
+  display: grid;
+  gap: 2px;
+}
+
+.exportBtn span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
 }
 
 .btn {

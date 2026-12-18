@@ -11,6 +11,10 @@
 // Controls: mode, the current mode's parameters, card height, presets, and
 // "Copy config", which copies { mode, cardHeight, params } (plus the frame,
 // when a fixed one is chosen) in the same shape as FAN_PRESETS.
+//
+// Export: renders the current frame (or the free stage) to PNG at 1× or 2×
+// with html-to-image, loaded only when first used. The cards are snapped to
+// their final layout for the capture, and the font is awaited first.
 
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -54,6 +58,11 @@ export default function FanLab() {
   const [deal, setDeal] = useState(0);
   const [presetId, setPresetId] = useState("");
   const [copied, setCopied] = useState(false);
+  const [exporting, setExporting] = useState<1 | 2 | null>(null);
+  const [exportError, setExportError] = useState(false);
+  // The element a capture is taken from: the fixed frame, or the free stage.
+  const [captureEl, setCaptureEl] = useState<HTMLDivElement | null>(null);
+  const [freeSize, setFreeSize] = useState<{ w: number; h: number } | null>(null);
 
   const card = { w: (cardHeight * CARD_BASE_W) / CARD_BASE_H, h: cardHeight };
   const params = overrides[mode] ?? {};
@@ -123,9 +132,50 @@ export default function FanLab() {
     }
   };
 
+  // The free stage exports at whatever size it is on screen.
+  useEffect(() => {
+    if (!captureEl || fixed) return;
+    const ro = new ResizeObserver(() => setFreeSize({ w: captureEl.clientWidth, h: captureEl.clientHeight }));
+    ro.observe(captureEl);
+    return () => ro.disconnect();
+  }, [captureEl, fixed]);
+
+  /** The size a capture comes out at, before the pixel ratio. */
+  const size = fixed ? { w: fixed.width, h: fixed.height } : freeSize;
+
+  const exportPng = async (ratio: 1 | 2) => {
+    if (!size || !captureEl || exporting) return;
+    setExportError(false);
+    // Turning animation off snaps every card to its final layout; wait for
+    // that render to land, and for the font, before capturing.
+    setExporting(ratio);
+    try {
+      await document.fonts.ready;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const { toPng } = await import("html-to-image");
+      const url = await toPng(captureEl, {
+        pixelRatio: ratio,
+        width: size.w,
+        height: size.h,
+        // The on-screen fitting (scale, hairline, rounded corners) isn't part
+        // of the image.
+        style: { transform: "none", border: "0", borderRadius: "0", outline: "none" },
+      });
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `marked-fan-${mode}-${size.w}x${size.h}@${ratio}x.png`;
+      a.click();
+    } catch {
+      setExportError(true);
+    } finally {
+      setExporting(null);
+    }
+  };
+
   const fan = (
     <MarkedFanCards
       key={deal}
+      animate={exporting === null}
       mode={mode}
       cardHeight={cardHeight}
       params={params}
@@ -152,12 +202,12 @@ export default function FanLab() {
                 className={styles.frameOuter}
                 style={frameScale ? { width: fixed.width * frameScale, height: fixed.height * frameScale } : { visibility: "hidden" }}
               >
-                <div className={styles.frame} style={{ width: fixed.width, height: fixed.height, background: bg, transform: `scale(${frameScale ?? 1})` }}>
+                <div ref={setCaptureEl} className={styles.frame} style={{ width: fixed.width, height: fixed.height, background: bg, transform: `scale(${frameScale ?? 1})` }}>
                   {fan}
                 </div>
               </div>
             ) : (
-              <div className={styles.free} style={{ background: bg }}>
+              <div ref={setCaptureEl} className={styles.free} style={{ background: bg }}>
                 {fan}
               </div>
             )}
@@ -317,6 +367,25 @@ export default function FanLab() {
             <button type="button" className={`${styles.btn} ${styles.primary}`} onClick={copyConfig}>
               {copied ? "Copied" : "Copy config"}
             </button>
+          </div>
+
+          <div className={styles.section}>
+            <span className={styles.label} id="fan-export">
+              Export PNG
+            </span>
+            <div className={styles.actions} role="group" aria-labelledby="fan-export">
+              {([1, 2] as const).map((r) => (
+                <button key={r} type="button" className={`${styles.btn} ${styles.exportBtn}`} disabled={exporting !== null} onClick={() => exportPng(r)}>
+                  {exporting === r ? "Exporting…" : `${r}×`}
+                  {size && <span>{`${size.w * r} × ${size.h * r}`}</span>}
+                </button>
+              ))}
+            </div>
+            {exportError && (
+              <p className={styles.adjusted} role="status">
+                Export failed. Try again, or use a different browser.
+              </p>
+            )}
           </div>
         </aside>
       </div>
