@@ -1,0 +1,68 @@
+/* The Marked fan: eight cards absolutely placed around the deck's centre.
+   MarkedFanCards sets --card-w / --card-h on the deck, and each card's layout
+   transform as --x, --y, --r (and its index as --i). Only transform is ever
+   animated, so moves stay on the compositor. */
+
+.deck {
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1); /* brand ease */
+  --lift: calc(var(--card-h) * 0.08);
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* A sensible floor when the parent gives no height; size the deck with
+     className or style to override. */
+  min-height: calc(var(--card-h) * 1.8);
+}
+
+/* Scales the whole fan about the deck's centre for fit="contain". */
+.stage {
+  position: absolute;
+  inset: 0;
+  transform: scale(var(--fit, 1));
+  transition: transform 600ms var(--ease);
+}
+
+/* With fit="contain", stay hidden until the deck has been measured, so an
+   oversized fan never shows at full size first. */
+.deck[data-fit="contain"]:not([data-measured]) .stage {
+  visibility: hidden;
+}
+
+.stage > .card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: calc(var(--card-h) / -2) 0 0 calc(var(--card-w) / -2);
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+  /* Parameter changes (a slider being dragged) follow quickly, with no stagger. */
+  transition: transform 240ms var(--ease);
+  will-change: transform;
+}
+
+/* The deal on mount and every mode change: 600ms, 40ms apart, left to right. */
+.deck[data-motion="stagger"] .stage > .card {
+  transition-duration: 600ms;
+  transition-delay: calc(var(--i) * 40ms);
+}
+
+/* Hover: the card lifts 8% of its height and straightens halfway; the others
+   stay put. Pointer devices only, so a tap doesn't leave a card stuck up. */
+@media (hover: hover) {
+  .deck[data-hover] .stage > .card:hover {
+    transform: translate(var(--x), calc(var(--y) - var(--lift))) rotate(calc(var(--r) * 0.5));
+    transition-duration: 240ms;
+    transition-delay: 0s;
+  }
+}
+
+.deck[data-animate="false"] .stage,
+.deck[data-animate="false"] .stage > .card {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage,
+  .stage > .card {
+    transition: none !important;
+  }
+}

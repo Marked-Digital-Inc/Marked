@@ -1,0 +1,137 @@
+/* /lab/fan-cards: brand-system controls (panel #0F110F, hairlines, muted ink,
+   green only for the active mode) around a stage for the fan. */
+
+.lab {
+  min-height: 100vh;
+  padding: 48px 40px 80px;
+  background: #0a0b0a;
+  color: #f3f5f2;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  margin: 8px 0 0;
+  max-width: 720px;
+  color: #8e948c;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 28px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 14px;
+  background: #0f110f;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #8e948c;
+  font-size: 13px;
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 10px;
+}
+
+.seg {
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #8e948c;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg:hover {
+  color: #f3f5f2;
+}
+
+.seg[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f3f5f2;
+}
+
+/* Green is reserved for the active mode. */
+.mode[aria-pressed="true"] {
+  background: #1fa85f;
+  color: #0a0b0a;
+}
+
+.btn {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 10px;
+  background: transparent;
+  color: #f3f5f2;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.range {
+  width: 140px;
+  accent-color: #f3f5f2;
+}
+
+.value {
+  min-width: 3.5em;
+  color: #f3f5f2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stageWrap {
+  margin-top: 16px;
+}
+
+.stage {
+  height: 480px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 16px;
+  transition: background-color 200ms;
+}
+
+.note {
+  margin: 12px 0 0;
+  color: #8e948c;
+  font-size: 13px;
+}
+
+@media (max-width: 640px) {
+  .lab {
+    padding: 32px 16px 64px;
+  }
+
+  .stage {
+    height: 320px;
+  }
+}
