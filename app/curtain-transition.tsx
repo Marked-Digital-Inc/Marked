@@ -38,11 +38,15 @@ export default function CurtainTransition() {
   const pathname = usePathname();
   const [phase, setPhase] = React.useState<Phase>("idle");
 
-  // Mirrors for the click handler, which is bound once.
+  // Mirrors for the click handler, which is bound once. Synced after each
+  // commit (a layout effect runs before any later click can be handled), not
+  // during render, where refs mustn't be written.
   const phaseRef = React.useRef(phase);
-  phaseRef.current = phase;
   const pathnameRef = React.useRef(pathname);
-  pathnameRef.current = pathname;
+  React.useLayoutEffect(() => {
+    phaseRef.current = phase;
+    pathnameRef.current = pathname;
+  }, [phase, pathname]);
   // Where the in-flight navigation is headed, and whether it has landed —
   // so the arrival effect and the failsafe can't both schedule the reveal.
   const targetRef = React.useRef<string | null>(null);
@@ -87,6 +91,9 @@ export default function CurtainTransition() {
       const target = url.pathname;
       targetRef.current = target;
       arrivedRef.current = false;
+      // Claim the run now, so a second click before the re-render can't start
+      // another one.
+      phaseRef.current = "cover";
       setPhase("cover");
       // Push once the curtain has the page hidden; the route change (and its
       // scroll-to-top) happens out of sight. The <Link>s have already
