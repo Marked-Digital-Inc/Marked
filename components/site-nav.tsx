@@ -23,6 +23,9 @@ import { MD, navHref } from "@/lib/md";
 // (Stack and About included; nothing is appended by hand anymore).
 const NAV_ITEMS = MD.nav;
 
+// useSyncExternalStore with nothing to subscribe to: just tells server from client.
+const noopSubscribe = () => () => {};
+
 // Which nav item the current route belongs to, so the drawer can mark it.
 // "/work/…" case studies belong to Work; the homepage's hash sections have no
 // stable active state, so "/" highlights nothing.
@@ -106,8 +109,9 @@ export function MobileMenu() {
   // top:64px/bottom:0 against the 64px bar and collapsed to zero height. It
   // was opening the whole time; there was nothing to see. Portalling to
   // <body> puts it back on the viewport.
-  const [mounted, setMounted] = React.useState(false);
-  React.useEffect(() => setMounted(true), []);
+  // Portal only on the client: false on the server and during hydration,
+  // true from then on.
+  const mounted = React.useSyncExternalStore(noopSubscribe, () => true, () => false);
 
   const drawer = (
     /* Sits under the sticky bar (z-index 49 vs 50) so the logo, CTA and the

@@ -23,6 +23,7 @@
 // are derived from the entries, in order of first appearance.
 
 import type { ComponentType } from "react";
+import HighlightCarousel from "@/components/playground/highlight-carousel";
 
 export type PlaygroundItem = {
   /** URL segment for the full-screen view — lowercase, hyphenated, unique. */
@@ -37,7 +38,15 @@ export type PlaygroundItem = {
   Component: ComponentType;
 };
 
-export const PLAYGROUND: PlaygroundItem[] = [];
+export const PLAYGROUND: PlaygroundItem[] = [
+  {
+    slug: "highlight-carousel",
+    title: "Highlight Carousel",
+    desc: "Expanding image cards with links",
+    category: "Carousels",
+    Component: HighlightCarousel,
+  },
+];
 
 export function playgroundItem(slug: string): PlaygroundItem | undefined {
   return PLAYGROUND.find((p) => p.slug === slug);
