@@ -2,8 +2,8 @@
 
 Drop brand logos here as **SVG** files. They're picked up automatically at the
 next build (restart `npm run dev` to see them locally) — no code changes
-needed — on both the Tech Stack page tiles and the homepage
-"Embedded in your workflow" cluster.
+needed — on the Tech Stack page tiles, the homepage "Embedded in your workflow"
+cluster and the Playground's Platform Cluster.
 
 ## How it works
 

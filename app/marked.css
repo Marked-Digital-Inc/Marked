@@ -4401,3 +4401,30 @@ a.abt-tile--ig:hover img {
     transition-delay: 0s;
   }
 }
+
+/* ------------------------------------------------ playground: Platform Cluster */
+/* components/playground/platform-cluster.tsx. The homepage's platform panel
+   (.sg-embed-canvas) laid over the whole frame, off-white included, so it looks
+   the way it does there: the frame's stroke and corners replace its own. */
+.pgx-pc {
+  position: absolute;
+  inset: 0;
+}
+.pgx-pc .sg-embed-canvas {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+}
+/* Undo the Playground's 80% (.pg-zoom) inside this one. The chips are sized
+   from the panel, so they come out the same, and the logos stay sharp and the
+   cursor lines up with them in every browser. */
+@media (min-width: 1024px) {
+  .pg-zoom .pgx-pc {
+    zoom: calc(1 / var(--pg-zoom));
+  }
+}
+/* Full screen has nothing to scroll, so a finger moves the pile in any
+   direction rather than just sideways. */
+.pg-fs .pgx-pc canvas {
+  touch-action: pinch-zoom;
+}

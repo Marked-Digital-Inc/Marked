@@ -24,6 +24,7 @@
 
 import type { ComponentType } from "react";
 import HighlightCarousel from "@/components/playground/highlight-carousel";
+import PlatformCluster from "@/components/playground/platform-cluster";
 
 export type PlaygroundItem = {
   /** URL segment for the full-screen view — lowercase, hyphenated, unique. */
@@ -45,6 +46,13 @@ export const PLAYGROUND: PlaygroundItem[] = [
     desc: "Expanding image cards with links",
     category: "Carousels",
     Component: HighlightCarousel,
+  },
+  {
+    slug: "platform-cluster",
+    title: "Platform Cluster",
+    desc: "Falling logos that react to scrolling",
+    category: "Physics",
+    Component: PlatformCluster,
   },
 ];
 

@@ -15,7 +15,10 @@ import { hexToRgba } from "@/lib/color";
    along, a wave of lift rolls across the pile; when the panel's speed changes,
    the chips are thrown the way loose things in a moving box are. Gravity brings
    them back down once the page stops. The cursor, or a finger drawn sideways
-   across the panel, ploughs through them. */
+   across the panel, ploughs through them.
+
+   Used on the homepage (Architecture) and in the Playground
+   (components/playground/platform-cluster.tsx). */
 
 type Chip = {
   mono: string;
@@ -55,7 +58,9 @@ const SPACING = 12; // height between one chip and the next in the shower
 const EDGE = 3; // gap between the chips and the panel's edge
 const CORNER = 24; // the panel's inner corner radius (.sg-embed-canvas)
 
-export default function WorkflowField() {
+// `grow`: on a panel too big for the chips to half fill at their largest, draw the
+// whole scene larger. Without it they stop at the homepage's size.
+export default function WorkflowField({ grow = false }: { grow?: boolean }) {
   const wrapRef = React.useRef<HTMLDivElement | null>(null);
   const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
 
@@ -73,10 +78,14 @@ export default function WorkflowField() {
     const fontFamily =
       getComputedStyle(document.body).fontFamily || "system-ui, sans-serif";
 
+    // The scene's size and the chips' radius. One unit is a CSS px, or more than
+    // that when the scene has grown to fill a bigger panel.
     let W = 0;
     let H = 0;
     let r = 0;
-    let dpr = 1;
+    let px = 1; // canvas pixels per unit
+    let wide = 0; // the panel as last measured
+    let tall = 0;
     const chips: Chip[] = [];
     const mouse = { x: 0, y: 0, on: false };
     // Trails the cursor slightly, and swells and shrinks as it comes and goes,
@@ -86,25 +95,31 @@ export default function WorkflowField() {
     const measure = () => {
       // Layout size, not getBoundingClientRect: the panel is still skewed by
       // its entrance when this first runs, which would put the floor too low.
-      W = Math.max(1, wrap.clientWidth);
-      H = Math.max(1, wrap.clientHeight);
-      dpr = Math.min(2, window.devicePixelRatio || 1);
-      canvas.width = Math.round(W * dpr);
-      canvas.height = Math.round(H * dpr);
+      wide = Math.max(1, wrap.clientWidth);
+      tall = Math.max(1, wrap.clientHeight);
       // Sized so the settled pile fills about half the panel, which leaves the
       // other half to be thrown into.
-      r = Math.max(14, Math.min(27, Math.sqrt((W * H) / (STACK_TOOLS.length * 7.6))));
+      const half = Math.sqrt((wide * tall) / (STACK_TOOLS.length * 7.6));
+      r = Math.max(14, Math.min(27, half));
+      // Growing the scene rather than the chips keeps every distance and speed
+      // above in proportion, so the pile moves the same at any size.
+      const unit = grow ? Math.max(1, half / r) : 1;
+      W = wide / unit;
+      H = tall / unit;
+      px = unit * Math.min(2, window.devicePixelRatio || 1);
+      canvas.width = Math.round(W * px);
+      canvas.height = Math.round(H * px);
     };
 
     // Draws a chip once, at full resolution, for draw() to copy.
     const stamp = (c: Chip) => {
-      const size = Math.ceil((2 * r + 4) * dpr);
+      const size = Math.ceil((2 * r + 4) * px);
       c.stamp.width = size;
       c.stamp.height = size;
       const g = c.stamp.getContext("2d");
       if (!g) return;
       g.translate(size / 2, size / 2);
-      g.scale(dpr, dpr);
+      g.scale(px, px);
       g.beginPath();
       g.arc(0, 0, r, 0, Math.PI * 2);
       g.fillStyle = "#141614"; // opaque base so overlaps stay readable
@@ -140,7 +155,7 @@ export default function WorkflowField() {
       for (const c of chips) {
         // Whole device pixels, so the logos stay sharp.
         const half = c.stamp.width / 2;
-        ctx.drawImage(c.stamp, Math.round(c.x * dpr - half), Math.round(c.y * dpr - half));
+        ctx.drawImage(c.stamp, Math.round(c.x * px - half), Math.round(c.y * px - half));
       }
     };
 
@@ -367,6 +382,12 @@ export default function WorkflowField() {
     measure();
     build();
 
+    // Where there's no page to scroll (the Playground's full-screen view), the
+    // wheel and swipes count as the panel moving: how far, and where that's
+    // heading. The first eases towards the second like the site's own scrolling.
+    let carried = 0;
+    let carryTo = 0;
+
     let raf = 0;
     let last = 0; // time of the previous frame; 0 when starting or resuming
     let lastTop = 0; // where the panel was on screen then
@@ -383,8 +404,9 @@ export default function WorkflowField() {
 
     const loop = (now: number) => {
       raf = 0;
-      const top = wrap.getBoundingClientRect().top;
       const gap = last ? (now - last) / 1000 : 0;
+      carried += (carryTo - carried) * (1 - Math.exp(-gap / 0.16));
+      const top = wrap.getBoundingClientRect().top + carried;
       if (gap > 0) {
         const dt = Math.min(gap, 0.05); // after a hitch, carry on rather than catch up
         // A jump link moves the page in one go; that isn't a throw.
@@ -456,7 +478,7 @@ export default function WorkflowField() {
     window.addEventListener("scroll", wake, { passive: true });
 
     const ro = new ResizeObserver(() => {
-      if (wrap.clientWidth === W && wrap.clientHeight === H) return;
+      if (wrap.clientWidth === wide && wrap.clientHeight === tall) return;
       const w = W;
       const h = H;
       measure();
@@ -482,10 +504,25 @@ export default function WorkflowField() {
       draw();
     }, () => {});
 
+    const pageScrolls = () => {
+      const page = document.documentElement;
+      return page.scrollHeight > page.clientHeight + 1;
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || pageScrolls()) return;
+      carryTo -= e.deltaY;
+      wake();
+    };
+
+    let fingerY = 0;
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") {
+        if (mouse.on && !pageScrolls()) carryTo += e.clientY - fingerY;
+        fingerY = e.clientY;
+      }
       const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      mouse.x = ((e.clientX - rect.left) / rect.width) * W;
+      mouse.y = ((e.clientY - rect.top) / rect.height) * H;
       mouse.on = true;
       wake();
     };
@@ -498,6 +535,7 @@ export default function WorkflowField() {
     const onUp = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") onLeave();
     };
+    canvas.addEventListener("wheel", onWheel, { passive: true });
     canvas.addEventListener("pointerdown", onMove);
     canvas.addEventListener("pointermove", onMove);
     canvas.addEventListener("pointerup", onUp);
@@ -511,13 +549,14 @@ export default function WorkflowField() {
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("scroll", wake);
+      canvas.removeEventListener("wheel", onWheel);
       canvas.removeEventListener("pointerdown", onMove);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
       canvas.removeEventListener("pointercancel", onLeave);
       canvas.removeEventListener("pointerleave", onLeave);
     };
-  }, []);
+  }, [grow]);
 
   return (
     <div ref={wrapRef} className="sg-embed-canvas">
