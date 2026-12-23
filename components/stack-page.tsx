@@ -23,7 +23,7 @@ function Tile({ t, i }: { t: Tool; i: number }) {
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
         <ToolLogo tool={t} />
         <div style={{ minWidth: 0 }}>
-          <div className="stk-disp" style={{ fontSize: 18, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{t.name}</div>
+          <div className="stk-disp" style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.25, overflowWrap: "break-word" }}>{t.name}</div>
           <div style={{ color: C.faint, fontSize: 13, marginTop: 3 }}>{t.role}</div>
         </div>
       </div>
