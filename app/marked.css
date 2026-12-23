@@ -99,7 +99,7 @@
 .sg-btn--p:hover {
   transform: translateY(-2px);
   background: #27be6e;
-  box-shadow: 0 14px 36px -10px #1fa85f80;
+  box-shadow: 0 10px 26px -10px rgba(31, 168, 95, 0.28);
 }
 .sg-btn--g {
   background: transparent;
@@ -1379,7 +1379,7 @@
 .stk-btn:hover {
   transform: translateY(-2px);
   background: #27be6e;
-  box-shadow: 0 14px 36px -10px #1fa85f80;
+  box-shadow: 0 10px 26px -10px rgba(31, 168, 95, 0.28);
 }
 .stk-navlink {
   color: #8e948c;
