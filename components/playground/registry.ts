@@ -22,7 +22,7 @@
 // Sections render in array order; the category chips at the top of the page
 // are derived from the entries, in order of first appearance.
 
-import type { ComponentType } from "react";
+import type { ComponentType, CSSProperties } from "react";
 import HighlightCarousel from "@/components/playground/highlight-carousel";
 import PlatformCluster from "@/components/playground/platform-cluster";
 
@@ -36,6 +36,11 @@ export type PlaygroundItem = {
   category: string;
   /** Preview frame height on the index page. Defaults to 640px. */
   previewHeight?: number;
+  /** Height the component needs at 900px wide and below, for one that stacks its
+   *  content there. The preview frame takes exactly this, and full screen
+   *  scrolls if the screen is shorter. Without it, frames on phones are capped
+   *  at 78% of the screen. */
+  mobileHeight?: number;
   Component: ComponentType;
 };
 
@@ -45,6 +50,8 @@ export const PLAYGROUND: PlaygroundItem[] = [
     title: "Highlight Carousel",
     desc: "Expanding image cards with links",
     category: "Carousels",
+    // Seven 64px bands and their gaps, 12px margins, and 326px for the open card.
+    mobileHeight: 840,
     Component: HighlightCarousel,
   },
   {
@@ -58,6 +65,11 @@ export const PLAYGROUND: PlaygroundItem[] = [
 
 export function playgroundItem(slug: string): PlaygroundItem | undefined {
   return PLAYGROUND.find((p) => p.slug === slug);
+}
+
+/** mobileHeight as the CSS variable .pg-frame and .pg-fs read (marked.css). */
+export function mobileHeightVar(item: PlaygroundItem): CSSProperties {
+  return item.mobileHeight ? ({ "--pg-mobile-h": `${item.mobileHeight}px` } as CSSProperties) : {};
 }
 
 export function playgroundCategories(): string[] {
