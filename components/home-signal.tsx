@@ -377,7 +377,8 @@ function Architecture() {
           </h3>
           <p style={{ color: C.muted, fontSize: 17.5, lineHeight: 1.6, marginTop: 22, maxWidth: 460 }}>
             Every category has three or four credible options, and the right one depends entirely on your catalog, margins, markets, and team. We have
-            hands-on experience with {STACK_TOOLS.length} platforms across {STACK_CATS.length} categories. The work isn&apos;t running all of them &mdash;
+            hands-on experience with {STACK_TOOLS.length} platforms across {STACK_CATS.length}{" "}
+            categories. The work isn&apos;t running all of them &mdash;
             it&apos;s cutting back to the short list that fits your requirements.
           </p>
           <p style={{ color: C.muted, fontSize: 17.5, lineHeight: 1.6, marginTop: 18, maxWidth: 460 }}>
