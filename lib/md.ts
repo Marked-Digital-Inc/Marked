@@ -189,7 +189,9 @@ export const C = {
   panel2: "#141614",
   text: "#F3F5F2",
   muted: "#8E948C",
-  faint: "#5C625B",
+  // The quietest text grey: 4.6:1 or better on every panel colour we use, so
+  // small text still meets WCAG AA (4.5:1). Don't go darker for text.
+  faint: "#7C827A",
   line: "rgba(255,255,255,0.085)",
   accent: "#1FA85F",
   accentHover: "#27BE6E",

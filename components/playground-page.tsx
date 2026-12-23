@@ -108,7 +108,7 @@ export default function PlaygroundPage() {
       <Nav />
       {/* Everything between the bar and the footer renders at 80% (see
           .pg-zoom in marked.css); the bar and footer stay site-standard. */}
-      <div className="pg-zoom">
+      <main className="pg-zoom">
       <section className="sg-wrap pg-hero">
         <h2 className="pg-eyebrow">PLAYGROUND</h2>
         <h1 className="sg-h2 pg-h1">Website components, live.</h1>
@@ -140,7 +140,7 @@ export default function PlaygroundPage() {
           ))
         )}
       </div>
-      </div>
+      </main>
       <SiteFooter />
     </div>
   );

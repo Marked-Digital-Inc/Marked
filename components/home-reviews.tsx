@@ -323,30 +323,32 @@ export default function Reviews({
             {reviews.map((r, i) => {
               const when = monthYear(r.date);
               return (
-                <figure
+                <div
                   key={r.id}
                   className={"sg-rev-slide" + (i === cur ? " is-on" : "") + (i === cur && seen ? " is-drawn" : "")}
                   role="group"
                   aria-roledescription="slide"
                   aria-label={`${i + 1} of ${n}`}
                 >
-                  <blockquote className={`sg-rev-quote sg-rev-quote--${quoteSize(r.text)}`}>
-                    <p>
-                      <QuoteText review={r} />
-                    </p>
-                  </blockquote>
-                  <figcaption className="sg-rev-by">
-                    <Avatar review={r} />
-                    <span className="sg-rev-who">
-                      <span className="sg-rev-name">{r.author}</span>
-                      <span className="sg-rev-meta">
-                        <Stars value={r.rating} size={13} />
-                        <span className="sg-sr">{`Rated ${r.rating} out of 5. `}</span>
-                        {when && <time dateTime={r.date}>{when}</time>}
+                  <figure className="sg-rev-fig">
+                    <blockquote className={`sg-rev-quote sg-rev-quote--${quoteSize(r.text)}`}>
+                      <p>
+                        <QuoteText review={r} />
+                      </p>
+                    </blockquote>
+                    <figcaption className="sg-rev-by">
+                      <Avatar review={r} />
+                      <span className="sg-rev-who">
+                        <span className="sg-rev-name">{r.author}</span>
+                        <span className="sg-rev-meta">
+                          <Stars value={r.rating} size={13} />
+                          <span className="sg-sr">{`Rated ${r.rating} out of 5. `}</span>
+                          {when && <time dateTime={r.date}>{when}</time>}
+                        </span>
                       </span>
-                    </span>
-                  </figcaption>
-                </figure>
+                    </figcaption>
+                  </figure>
+                </div>
               );
             })}
           </div>

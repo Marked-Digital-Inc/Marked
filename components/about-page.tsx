@@ -299,7 +299,7 @@ function Mosaic({ igPosts }: { igPosts: IgPost[] }) {
 // mosaic pane instead.
 function Rail({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="abt-rail" aria-label={label}>
+    <div className="abt-rail" role="group" aria-label={label} tabIndex={0}>
       {children}
     </div>
   );

@@ -207,7 +207,7 @@ function SelectedWork() {
               <span className="sg-work-texture" aria-hidden="true" />
               <span className="sg-work-shade" aria-hidden="true" />
               <span className="sg-work-body">
-                <span className="sg-work-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="sg-work-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 {/* The display size is tuned for short wordmarks. A full company
                     name set at that scale wraps to three lines and swallows the
                     card, so long titles step down a size. */}
@@ -234,7 +234,6 @@ function SelectedWork() {
               className="sg-work-card"
               ref={setRef}
               onPointerMove={trackCursor}
-              aria-label={`${item.title}. ${item.industry}. ${item.tags.join(", ")}. ${item.metric}`}
             >
               {body}
               <span className="sg-work-cursor" aria-hidden="true">
@@ -297,8 +296,11 @@ function Services() {
       <div className="sg-svc-grid">
         <div ref={listRef} className={"sg-svc-list" + (listSeen ? " is-in" : "")}>
           {MD.services.map((sv, i) => (
-            <div
+            <button
               key={sv.key}
+              type="button"
+              aria-expanded={i === active}
+              aria-controls={`service-${sv.key}`}
               className={"sg-svc" + (i === active ? " is-on" : "")}
               onClick={() => setActive(i)}
               style={{
@@ -306,9 +308,9 @@ function Services() {
                 transitionDelay: `${i * 90}ms`,
               }}
             >
-              <span className="sg-svc-n">{sv.n}</span>
+              <span className="sg-svc-n" aria-hidden="true">{sv.n}</span>
               <span className="sg-svc-t">{sv.title}</span>
-            </div>
+            </button>
           ))}
         </div>
         <div ref={detRef} className="sg-detail" style={{ position: "sticky", top: 40, background: C.panel, border: `1px solid ${C.line}`, borderRadius: 18, padding: 40 }}>
@@ -318,7 +320,7 @@ function Services() {
               open. The tab-change animation lives on the container above and
               is unaffected. */}
           {MD.services.map((sv, i) => (
-            <div key={sv.key} style={{ display: i === active ? "block" : "none" }}>
+            <div key={sv.key} id={`service-${sv.key}`} style={{ display: i === active ? "block" : "none" }}>
               <h3 style={{ color: C.accent, fontSize: 28, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.15, margin: 0 }}>{sv.tag}</h3>
               <p style={{ color: C.muted, fontSize: 16.5, lineHeight: 1.6, marginTop: 18 }}>{sv.desc}</p>
               <div className="sg-detail-bullets">
@@ -495,14 +497,16 @@ export default function HomeSignal({ reviews }: { reviews: ReviewFeed }) {
   return (
     <div className="sg">
       <Nav />
-      <Hero />
-      <SelectedWork />
-      <Services />
-      <Reviews feed={reviews} />
-      <Architecture />
-      <Interactive />
-      <Approach />
-      <CTA />
+      <main>
+        <Hero />
+        <SelectedWork />
+        <Services />
+        <Reviews feed={reviews} />
+        <Architecture />
+        <Interactive />
+        <Approach />
+        <CTA />
+      </main>
       <Footer />
     </div>
   );
