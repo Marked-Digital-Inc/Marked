@@ -225,11 +225,13 @@ export type WorkItem = {
 
 export const WORK: WorkItem[] = [
   {
-    // Real engagement. The badges mirror the case study's hero: the move in its
-    // H1, the SERVICES line, and the headline YoY revenue stat.
+    // Real engagement. The badges open with the move in the case study's H1,
+    // then name the work being done: Google, Meta, Reddit and ChatGPT ads, the
+    // Shopify store, Klaviyo email and AI search. Keep them this short: with
+    // longer names the row wraps on laptops and crowds the card at 320px.
     title: "ONTARIO EDUCATION ONLINE",
     industry: "Online Educational Services",
-    tags: ["First search → enrolment", "Digital marketing", "Web builds", "AI optimization"],
+    tags: ["First search → enrolment", "Paid search + social", "Shopify builds", "Klaviyo email", "AI search"],
     // Must match OEO.headlineStat / OEO.results.items[0] in lib/oeo.ts.
     metric: "+1,474% revenue",
     href: "/work/ontario-education-online",
@@ -292,11 +294,13 @@ export const WORK: WorkItem[] = [
     photo: { src: "/work/ascentevms/card.jpg", vignette: [0.86, 0.66] },
   },
   {
-    // Placeholder, not a real engagement: no href, so it links nowhere.
+    // Real client, website still being built: no case study yet, so no href and
+    // the card links nowhere. The status rides in the accent pill, as it does
+    // on AscenteVMS's card, until there's a result to put there.
     title: "R&R Renovations",
-    industry: "Home & Lifestyle",
-    tags: ["MENA", "Lifecycle & retention", "Paid + organic"],
-    metric: "+168% AOV",
+    industry: "General Contracting",
+    tags: ["Brand refresh", "Website rebuild", "Local SEO + AEO"],
+    metric: "Status: In progress",
     // Cedar backyard studio under a dark vignette, 0.82 behind the copy and
     // 0.62 at the edges, the same stops as Casa Nina's: both photos are bright
     // daylight shots with a pale sky. Retune both stops together if the photo
