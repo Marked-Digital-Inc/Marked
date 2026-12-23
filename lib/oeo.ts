@@ -5,10 +5,10 @@
 //   · the 46 cards of the brief (brief.objectives): number, group, title and
 //     body, word for word. The page shows the first nine and a "Show all"
 //     toggle reveals the rest; all 46 are in the server HTML.
-//   · qualified leads +1,026% (+1,025.8%, shown to the whole percent like the
-//     others), from the client's reports: Jan to Sep 2026 against the same
-//     months in 2025. It keeps that window until a newer count comes in, which
-//     is why its `sub` differs from the other three results.
+//   · qualified leads +1,750%: guidance calls booked from Jan to Nov 2026
+//     against all twelve months of 2025. The 2026 count is from the client's
+//     booking form, the 2025 total from the account team. Its `sub` says "all
+//     of 2025" because the other three results compare the same months.
 //
 // REAL, from the client's Shopify analytics, pulled 22 Dec 2026: Jan to Nov
 // 2026 against the same months in 2025.
@@ -341,7 +341,7 @@ export const OEO: CaseStudy = {
       { label: "REVENUE", value: 1474, prefix: "+", suffix: "%", sub: "Jan to Nov 2026 vs. 2025", lead: true },
       { label: "ORDERS", value: 1071, prefix: "+", suffix: "%", sub: "Course enrolments, Jan to Nov 2026 vs. 2025" },
       { label: "SESSIONS", value: 984, prefix: "+", suffix: "%", sub: "Sitewide traffic, Jan to Nov 2026 vs. 2025" },
-      { label: "QUALIFIED LEADS", value: 1026, prefix: "+", suffix: "%", sub: "Marketing-qualified, Jan to Sep 2026 vs. 2025" },
+      { label: "QUALIFIED LEADS", value: 1750, prefix: "+", suffix: "%", sub: "Guidance calls booked, Jan to Nov 2026 vs. all of 2025" },
     ],
   },
 
