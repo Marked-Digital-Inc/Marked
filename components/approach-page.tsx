@@ -239,7 +239,7 @@ export default function ApproachPage() {
             className={"apr-rail-dot" + (i === active ? " on" : "") + (i < active ? " done" : "")}
             style={{ ["--sc" as string]: `var(--s${i})` } as React.CSSProperties}
             onClick={() => jump(i)}
-            aria-label={`Go to sheet ${i + 1}: ${s.heading}`}
+            aria-label={`Go to sheet ${String(i + 1).padStart(2, "0")}: ${s.heading}`}
             aria-current={i === active ? "step" : undefined}
           >
             {String(i + 1).padStart(2, "0")}
@@ -247,19 +247,21 @@ export default function ApproachPage() {
         ))}
       </nav>
 
-      <Intro />
+      <main>
+        <Intro />
 
-      {/* pinned sheet + scroll spacers */}
-      <div ref={wrapRef} className="apr-stage-wrap" style={{ height: `${N * 120}vh` }}>
-        <div className="apr-sticky">
-          <div className="apr-stage-grid">
-            <StagePanel active={active} />
-            <Blueprint active={active} />
+        {/* pinned sheet + scroll spacers */}
+        <div ref={wrapRef} className="apr-stage-wrap" style={{ height: `${N * 120}vh` }}>
+          <div className="apr-sticky">
+            <div className="apr-stage-grid">
+              <StagePanel active={active} />
+              <Blueprint active={active} />
+            </div>
           </div>
         </div>
-      </div>
 
-      <CTA />
+        <CTA />
+      </main>
       <Footer />
     </div>
   );

@@ -34,9 +34,9 @@ export default async function PlaygroundFullscreen(props: PageProps<"/playground
   return (
     <div className="sg pg-fs">
       <FullscreenBar slug={item.slug} title={item.title} />
-      <div className="pg-fs-stage">
+      <main className="pg-fs-stage">
         <Component />
-      </div>
+      </main>
     </div>
   );
 }

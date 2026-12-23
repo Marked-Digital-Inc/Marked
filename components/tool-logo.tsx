@@ -2,7 +2,7 @@
 // brand-glyph set (lib/icons.ts), which pages without logo chips shouldn't
 // have to download.
 
-import { hexToRgba } from "@/lib/color";
+import { hexToRgba, readableOnTint } from "@/lib/color";
 import { iconPath } from "@/lib/icons";
 import { localLogoUrl } from "@/lib/local-logos";
 
@@ -42,7 +42,7 @@ export function ToolLogo({
         justifyContent: "center",
         background: hexToRgba(tool.color, 0.14),
         border: `1px solid ${hexToRgba(tool.color, 0.3)}`,
-        color: tool.color,
+        color: readableOnTint(tool.color, 0.14), // the monogram
         fontWeight: 800,
         fontSize: Math.round(monoSize),
         letterSpacing: "-0.02em",

@@ -265,7 +265,7 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
-  color: #5c625b;
+  color: #7c827a;
 }
 .mk-drawer-link.is-active .mk-drawer-i {
   color: #1fa85f;
@@ -291,7 +291,7 @@
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #5c625b;
+  color: #7c827a;
 }
 @media (prefers-reduced-motion: reduce) {
   .mk-drawer,
@@ -435,7 +435,9 @@
   display: flex;
   align-items: baseline;
   gap: 18px;
+  width: 100%;
   padding: 22px 0;
+  text-align: left;
   cursor: pointer;
   border-top: 1px solid rgba(255, 255, 255, 0.085);
   transition: padding-left 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -508,7 +510,7 @@
   font-size: 22px;
   letter-spacing: -0.02em;
   transition: color 0.25s, text-shadow 0.25s;
-  color: #5c625b;
+  color: #7c827a;
 }
 /* Keep each category on a single line on desktop — the hover padding-left
    nudge would otherwise tip the longest titles onto a second line. */
@@ -525,7 +527,7 @@
 }
 .sg-svc-n {
   font-size: 14px;
-  color: #5c625b;
+  color: #7c827a;
   width: 28px;
   flex: none;
   transition: color 0.25s, text-shadow 0.25s;
@@ -751,6 +753,9 @@
 }
 /* Set at the body weight, just larger, so it reads as the reviewer's words
    rather than a headline. */
+.sg-rev-fig {
+  margin: 0;
+}
 .sg-rev-quote {
   margin: 0;
   color: #d7dbd5;
@@ -1283,6 +1288,14 @@
   outline: none;
   border: none;
 }
+.sg-range:focus-visible,
+.abt-rail:focus-visible,
+.oeo-scroller:focus-visible,
+.sg-svc:focus-visible,
+.sg-chip:focus-visible {
+  outline: 2px solid #1fa85f;
+  outline-offset: 4px;
+}
 .sg-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -1711,7 +1724,7 @@
   bottom: 0;
   font-size: 10.5px;
   letter-spacing: 0.07em;
-  color: #5c625b;
+  color: #7c827a;
   border: 1px solid rgba(255, 255, 255, 0.085);
   border-radius: 8px;
   padding: 7px 12px;
@@ -1917,7 +1930,7 @@
      #FFFFFF          card surface                 #141614  (C.panel2)
      #DDDCD3          hairline                     rgba(255,255,255,.085)
      #55554F          muted body                   #8E948C  (C.muted)
-     #97968E/#B9B8AF  muted labels                 #5C625B  (C.faint)
+     #97968E/#B9B8AF  muted labels                 #7C827A  (C.faint)
      Sora / IBM Plex  display / mono               Plus Jakarta + .oeo-mono
      radius 2px       cards                        16px, as .stk-tile
 
@@ -2202,7 +2215,7 @@
   gap: 16px;
   font-size: 11px;
   letter-spacing: 0.16em;
-  color: #5c625b;
+  color: #7c827a;
 }
 /* The revenue chart's plot: its SVG, plus HTML copies of the labels for
    narrow screens (RevenueChart in components/case-study.tsx). */
@@ -2233,7 +2246,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    color: #5c625b;
+    color: #7c827a;
     font-size: 10.5px;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.1em;
@@ -3690,7 +3703,7 @@ a.abt-tile--ig:hover img {
   font-size: 14px;
 }
 .abt-social-lead {
-  color: #5c625b;
+  color: #7c827a;
 }
 .abt-social-link {
   display: inline-flex;
@@ -3871,7 +3884,7 @@ a.abt-tile--ig:hover img {
 }
 .ftr-h {
   margin-bottom: 15px;
-  color: #5c625b;
+  color: #7c827a;
   font-size: 12.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -3894,7 +3907,7 @@ a.abt-tile--ig:hover img {
   gap: 10px;
   padding: 18px clamp(24px, 4.5cqw, 56px) 22px;
   border-top: 1px solid rgba(255, 255, 255, 0.085);
-  color: #5c625b;
+  color: #7c827a;
   font-size: 13px;
 }
 /* Narrow footer (phones, or the About pane): brand takes a full row, the
@@ -4246,6 +4259,7 @@ a.abt-tile--ig:hover img {
   width: calc(var(--hc-open) - 106px);
 }
 .pgx-hc-eyebrow {
+  /* Darker than the site's faint grey: this one sits on white. */
   color: #5c625b;
   font-size: 12px;
   font-weight: 600;

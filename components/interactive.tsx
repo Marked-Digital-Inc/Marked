@@ -42,15 +42,18 @@ function Slider({
   pct: number;
   onChange: (v: number) => void;
 }) {
+  const id = React.useId();
   return (
     <div style={{ marginBottom: 30 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 14 }}>
-        <span style={{ color: C.muted, fontSize: 14.5 }}>{label}</span>
+        <label htmlFor={id} style={{ color: C.muted, fontSize: 14.5 }}>{label}</label>
         <span style={{ fontSize: 22, fontWeight: 700, color: C.accent }}>{display}</span>
       </div>
       <input
+        id={id}
         type="range"
         className="sg-range"
+        aria-valuetext={display}
         min={min}
         max={max}
         step={step}

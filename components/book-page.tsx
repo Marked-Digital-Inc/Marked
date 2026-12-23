@@ -55,27 +55,29 @@ export default function BookPage() {
   return (
     <div className="sg">
       <Nav />
-      <section className="sg-wrap" style={{ paddingTop: 76, paddingBottom: 96 }}>
-        <h2 style={{ fontSize: 15, fontWeight: 500, color: C.muted, letterSpacing: "0.04em", margin: 0 }}>BOOK A STRATEGY CALL</h2>
-        <h1 className="sg-h2" style={{ fontWeight: 700, letterSpacing: "-0.03em", margin: "22px 0 0", lineHeight: 1.06, maxWidth: 720 }}>
-          Thirty minutes. The fastest path to your next market.
-        </h1>
-        <p style={{ color: C.muted, fontSize: 17.5, lineHeight: 1.6, marginTop: 20, maxWidth: 560 }}>
-          {MD.ctaBand.sub} Pick a time below and you&apos;ll get a calendar invite straight away.
-        </p>
+      <main>
+        <section className="sg-wrap" style={{ paddingTop: 76, paddingBottom: 96 }}>
+          <h2 style={{ fontSize: 15, fontWeight: 500, color: C.muted, letterSpacing: "0.04em", margin: 0 }}>BOOK A STRATEGY CALL</h2>
+          <h1 className="sg-h2" style={{ fontWeight: 700, letterSpacing: "-0.03em", margin: "22px 0 0", lineHeight: 1.06, maxWidth: 720 }}>
+            Thirty minutes. The fastest path to your next market.
+          </h1>
+          <p style={{ color: C.muted, fontSize: 17.5, lineHeight: 1.6, marginTop: 20, maxWidth: 560 }}>
+            {MD.ctaBand.sub} Pick a time below and you&apos;ll get a calendar invite straight away.
+          </p>
 
-        <div className="bk-frame">
-          <iframe
-            src={SCHEDULER_SRC}
-            title={`Book a strategy call with ${MD.brandFull}`}
-            style={{ border: 0 }}
-          />
-        </div>
+          <div className="bk-frame">
+            <iframe
+              src={SCHEDULER_SRC}
+              title={`Book a strategy call with ${MD.brandFull}`}
+              style={{ border: 0 }}
+            />
+          </div>
 
-        <p style={{ color: C.faint, fontSize: 13.5, lineHeight: 1.6, marginTop: 20, maxWidth: 560 }}>
-          Times shown in your local timezone. If nothing here works, email us and we&apos;ll find a slot.
-        </p>
-      </section>
+          <p style={{ color: C.faint, fontSize: 13.5, lineHeight: 1.6, marginTop: 20, maxWidth: 560 }}>
+            Times shown in your local timezone. If nothing here works, email us and we&apos;ll find a slot.
+          </p>
+        </section>
+      </main>
       <Footer />
     </div>
   );

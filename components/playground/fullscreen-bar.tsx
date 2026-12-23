@@ -22,7 +22,7 @@ export default function FullscreenBar({ slug, title }: { slug: string; title: st
   }, [router, back]);
 
   return (
-    <div className="pg-fs-bar">
+    <header className="pg-fs-bar">
       <Link href={back} className="pg-fs-back" aria-label="Close full screen and return to the Playground">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M19 12H5M11 18l-6-6 6-6" />
@@ -30,6 +30,6 @@ export default function FullscreenBar({ slug, title }: { slug: string; title: st
       </Link>
       <span className="pg-fs-title">{title}</span>
       <kbd className="pg-fs-kbd">Esc</kbd>
-    </div>
+    </header>
   );
 }

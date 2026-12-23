@@ -58,7 +58,7 @@ function Section({ cat }: { cat: string }) {
   return (
     <div style={{ marginBottom: 56 }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 14, marginBottom: 22 }}>
-        <h3 className="stk-disp" style={{ fontSize: 22, fontWeight: 700, margin: 0, whiteSpace: "nowrap" }}>{cat}</h3>
+        <h2 className="stk-disp" style={{ fontSize: 22, fontWeight: 700, margin: 0, whiteSpace: "nowrap" }}>{cat}</h2>
         <span style={{ color: C.faint, fontSize: 14 }}>{tools.length}</span>
         <div style={{ flex: 1, height: 1, background: C.line, marginLeft: 6 }}></div>
       </div>
@@ -179,99 +179,101 @@ export default function StackPage() {
   return (
     <div className="stk">
       <Nav />
-      {/* hero */}
-      <header className="stk-wrap" style={{ paddingTop: 84, paddingBottom: 30 }}>
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 9,
-            marginBottom: 28,
-            padding: "7px 14px 7px 11px",
-            borderRadius: 999,
-            border: `1px solid ${C.line}`,
-            background: "rgba(255,255,255,.025)",
-          }}
-        >
-          <span style={{ width: 7, height: 7, borderRadius: 9, background: C.accent }}></span>
-          <span style={{ color: C.muted, fontSize: 13.5, fontWeight: 500 }}>Platforms we work in every day</span>
+      <main>
+        {/* hero */}
+        <header className="stk-wrap" style={{ paddingTop: 84, paddingBottom: 30 }}>
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 9,
+              marginBottom: 28,
+              padding: "7px 14px 7px 11px",
+              borderRadius: 999,
+              border: `1px solid ${C.line}`,
+              background: "rgba(255,255,255,.025)",
+            }}
+          >
+            <span style={{ width: 7, height: 7, borderRadius: 9, background: C.accent }}></span>
+            <span style={{ color: C.muted, fontSize: 13.5, fontWeight: 500 }}>Platforms we work in every day</span>
+          </div>
+          <h1 className="stk-disp stk-h1" style={{ lineHeight: 0.98, fontWeight: 700, margin: 0, maxWidth: 900 }}>
+            The right stack,
+            <br />
+            <span style={{ color: C.muted }}>not the biggest one.</span>
+          </h1>
+          <p style={{ color: C.muted, fontSize: 20, lineHeight: 1.55, maxWidth: 640, marginTop: 30 }}>
+            These are the platforms we have hands-on, in-production experience with. The work isn&apos;t running all of them. It&apos;s identifying the
+            short list of best-in-class tools that actually fit your business requirements, and cutting the ones that don&apos;t earn their place.
+          </p>
+          <div style={{ display: "flex", gap: 40, marginTop: 44, flexWrap: "wrap" }}>
+            <div>
+              <div className="stk-disp" style={{ fontSize: 44, fontWeight: 700, color: C.accent }}>
+                <CountUp value={STACK_TOOLS.length} />
+              </div>
+              <div style={{ color: C.muted, fontSize: 14, marginTop: 4 }}>platforms we know</div>
+            </div>
+            <div style={{ borderLeft: `1px solid ${C.line}`, paddingLeft: 40 }}>
+              <div className="stk-disp" style={{ fontSize: 44, fontWeight: 700 }}>
+                <CountUp value={STACK_CATS.length} />
+              </div>
+              <div style={{ color: C.muted, fontSize: 14, marginTop: 4 }}>categories covered</div>
+            </div>
+            <div style={{ borderLeft: `1px solid ${C.line}`, paddingLeft: 40 }}>
+              <div className="stk-disp" style={{ fontSize: 44, fontWeight: 700 }}>
+                <CountUp value={1} />
+                <span style={{ fontSize: 44, fontWeight: 700 }}> stack</span>
+              </div>
+              <div style={{ color: C.muted, fontSize: 14, marginTop: 4 }}>scoped to your requirements</div>
+            </div>
+          </div>
+        </header>
+        {/* filter bar */}
+        <FilterBar filter={filter} setFilter={setFilter} />
+        {/* sections */}
+        <div className="stk-wrap" style={{ paddingTop: 56, paddingBottom: 40 }}>
+          {shown.map((cat) => (
+            <Section key={cat} cat={cat} />
+          ))}
         </div>
-        <h1 className="stk-disp stk-h1" style={{ lineHeight: 0.98, fontWeight: 700, margin: 0, maxWidth: 900 }}>
-          The right stack,
-          <br />
-          <span style={{ color: C.muted }}>not the biggest one.</span>
-        </h1>
-        <p style={{ color: C.muted, fontSize: 20, lineHeight: 1.55, maxWidth: 640, marginTop: 30 }}>
-          These are the platforms we have hands-on, in-production experience with. The work isn&apos;t running all of them. It&apos;s identifying the
-          short list of best-in-class tools that actually fit your business requirements, and cutting the ones that don&apos;t earn their place.
-        </p>
-        <div style={{ display: "flex", gap: 40, marginTop: 44, flexWrap: "wrap" }}>
-          <div>
-            <div className="stk-disp" style={{ fontSize: 44, fontWeight: 700, color: C.accent }}>
-              <CountUp value={STACK_TOOLS.length} />
+        {/* how the stack gets chosen — selection first, then the legacy cleanup
+            that usually has to happen before any of it can scale */}
+        <section className="stk-wrap" style={{ paddingTop: 30, paddingBottom: 20 }}>
+          <div className="stk-note-grid">
+            <div>
+              <div style={{ fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, fontWeight: 600 }}>Selection</div>
+              <h2 className="stk-disp" style={{ fontSize: 26, fontWeight: 700, margin: "14px 0 0" }}>Fit before feature count.</h2>
+              <p style={{ color: C.muted, fontSize: 16.5, lineHeight: 1.6, marginTop: 12 }}>
+                Every category above has three or four credible options, and the right one depends entirely on your catalog, margins, markets, and team.
+                We start from your business requirements and work back to the shortest list of tools that meets them. Fewer platforms, each one
+                genuinely earning its licence.
+              </p>
             </div>
-            <div style={{ color: C.muted, fontSize: 14, marginTop: 4 }}>platforms we know</div>
-          </div>
-          <div style={{ borderLeft: `1px solid ${C.line}`, paddingLeft: 40 }}>
-            <div className="stk-disp" style={{ fontSize: 44, fontWeight: 700 }}>
-              <CountUp value={STACK_CATS.length} />
+            <div>
+              <div style={{ fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, fontWeight: 600 }}>Untangling</div>
+              <h2 className="stk-disp" style={{ fontSize: 26, fontWeight: 700, margin: "14px 0 0" }}>Most stacks arrive inherited.</h2>
+              <p style={{ color: C.muted, fontSize: 16.5, lineHeight: 1.6, marginTop: 12 }}>
+                Overlapping subscriptions, half-finished migrations, integrations nobody owns. We&apos;ve spent years unpicking legacy setups and
+                rebuilding the operational systems underneath them, so the stack you keep is one that scales with volume, markets, and headcount
+                instead of fighting all three.
+              </p>
             </div>
-            <div style={{ color: C.muted, fontSize: 14, marginTop: 4 }}>categories covered</div>
           </div>
-          <div style={{ borderLeft: `1px solid ${C.line}`, paddingLeft: 40 }}>
-            <div className="stk-disp" style={{ fontSize: 44, fontWeight: 700 }}>
-              <CountUp value={1} />
-              <span style={{ fontSize: 44, fontWeight: 700 }}> stack</span>
-            </div>
-            <div style={{ color: C.muted, fontSize: 14, marginTop: 4 }}>scoped to your requirements</div>
+        </section>
+        {/* cta */}
+        <section className="stk-wrap" style={{ paddingTop: 50, paddingBottom: 100, textAlign: "center", borderTop: `1px solid ${C.line}` }}>
+          <h2 className="stk-disp" style={{ fontSize: 40, fontWeight: 700, margin: "60px 0 0", letterSpacing: "-0.03em" }}>Not sure what belongs in yours?</h2>
+          <p style={{ color: C.muted, fontSize: 18, marginTop: 16, maxWidth: 520, marginLeft: "auto", marginRight: "auto" }}>
+            We&apos;ll audit what you&apos;re running today, map it against what you actually need, and build the stack that gets you there.
+          </p>
+          <div style={{ display: "flex", justifyContent: "center", marginTop: 30 }}>
+            <Link className="stk-btn" href={MD.ctaHref} style={{ fontSize: 16, padding: "15px 26px" }}>
+              {MD.cta}
+              <ArrowIcon />
+            </Link>
           </div>
-        </div>
-      </header>
-      {/* filter bar */}
-      <FilterBar filter={filter} setFilter={setFilter} />
-      {/* sections */}
-      <main className="stk-wrap" style={{ paddingTop: 56, paddingBottom: 40 }}>
-        {shown.map((cat) => (
-          <Section key={cat} cat={cat} />
-        ))}
+        </section>
       </main>
-      {/* how the stack gets chosen — selection first, then the legacy cleanup
-          that usually has to happen before any of it can scale */}
-      <section className="stk-wrap" style={{ paddingTop: 30, paddingBottom: 20 }}>
-        <div className="stk-note-grid">
-          <div>
-            <div style={{ fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, fontWeight: 600 }}>Selection</div>
-            <h2 className="stk-disp" style={{ fontSize: 26, fontWeight: 700, margin: "14px 0 0" }}>Fit before feature count.</h2>
-            <p style={{ color: C.muted, fontSize: 16.5, lineHeight: 1.6, marginTop: 12 }}>
-              Every category above has three or four credible options, and the right one depends entirely on your catalog, margins, markets, and team.
-              We start from your business requirements and work back to the shortest list of tools that meets them. Fewer platforms, each one
-              genuinely earning its licence.
-            </p>
-          </div>
-          <div>
-            <div style={{ fontSize: 13, letterSpacing: "0.08em", textTransform: "uppercase", color: C.accent, fontWeight: 600 }}>Untangling</div>
-            <h2 className="stk-disp" style={{ fontSize: 26, fontWeight: 700, margin: "14px 0 0" }}>Most stacks arrive inherited.</h2>
-            <p style={{ color: C.muted, fontSize: 16.5, lineHeight: 1.6, marginTop: 12 }}>
-              Overlapping subscriptions, half-finished migrations, integrations nobody owns. We&apos;ve spent years unpicking legacy setups and
-              rebuilding the operational systems underneath them, so the stack you keep is one that scales with volume, markets, and headcount
-              instead of fighting all three.
-            </p>
-          </div>
-        </div>
-      </section>
-      {/* cta */}
-      <section className="stk-wrap" style={{ paddingTop: 50, paddingBottom: 100, textAlign: "center", borderTop: `1px solid ${C.line}` }}>
-        <h2 className="stk-disp" style={{ fontSize: 40, fontWeight: 700, margin: "60px 0 0", letterSpacing: "-0.03em" }}>Not sure what belongs in yours?</h2>
-        <p style={{ color: C.muted, fontSize: 18, marginTop: 16, maxWidth: 520, marginLeft: "auto", marginRight: "auto" }}>
-          We&apos;ll audit what you&apos;re running today, map it against what you actually need, and build the stack that gets you there.
-        </p>
-        <div style={{ display: "flex", justifyContent: "center", marginTop: 30 }}>
-          <Link className="stk-btn" href={MD.ctaHref} style={{ fontSize: 16, padding: "15px 26px" }}>
-            {MD.cta}
-            <ArrowIcon />
-          </Link>
-        </div>
-      </section>
       {/* The shared footer (components/site-footer.tsx) — same on every page. */}
       <SiteFooter />
     </div>

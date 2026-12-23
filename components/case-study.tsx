@@ -1097,7 +1097,8 @@ function Shipped({ d }: { d: CaseStudyData }) {
           </div>
         </div>
 
-        <div className="oeo-scroller">
+        {/* Focusable when no card links out, so the keyboard can still scroll it. */}
+        <div className="oeo-scroller" role="group" aria-label="Pages shipped" tabIndex={s.pages.some((p) => p.href) ? undefined : 0}>
           {s.pages.map((p, i) =>
             // With a live URL the whole card is one link to the real page, in a
             // new tab. rel="noopener" without "noreferrer", like the hero's
@@ -1171,7 +1172,7 @@ function Approach({ d }: { d: CaseStudyData }) {
           <div>
             {a.phases.map((p, i) => (
               <div key={p.n} data-rev className="oeo-phase">
-                <div className={`oeo-ghost${i === a.phases.length - 1 ? " on" : ""}`}>{p.n}</div>
+                <div className={`oeo-ghost${i === a.phases.length - 1 ? " on" : ""}`} aria-hidden="true">{p.n}</div>
                 <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 16, flexWrap: "wrap" }}>
                   <h3 style={{ fontSize: 22, fontWeight: 700, margin: 0 }}>{p.title}</h3>
                   <span className="oeo-mono oeo-period">{p.period}</span>
@@ -1230,19 +1231,21 @@ export default function CaseStudy({ data, reviews }: { data: CaseStudyData; revi
     <div className="oeo" ref={root}>
       <ScrollProgress />
       <Nav />
-      <Hero d={data} />
-      <Objectives d={data} />
-      <Results d={data} />
-      {data.revenue ? <RevenueChart r={data.revenue} /> : null}
-      {data.split ? <Split s={data.split} joined={!!data.revenue} /> : null}
-      {data.finding ? <Finding f={data.finding} joined={!!(data.revenue || data.split)} /> : null}
-      <Stack d={data} joined={!!(data.revenue || data.split || data.finding)} />
-      <Shipped d={data} />
-      <Approach d={data} />
-      {data.quote ? <Quote q={data.quote} /> : null}
-      {/* Spaced like the quote it stands in for: the case study's section
-          padding, and 130px before the footer. */}
-      {reviews ? <Reviews feed={reviews} className="oeo-sec" style={{ paddingBottom: 130, scrollMarginTop: 96 }} /> : null}
+      <main>
+        <Hero d={data} />
+        <Objectives d={data} />
+        <Results d={data} />
+        {data.revenue ? <RevenueChart r={data.revenue} /> : null}
+        {data.split ? <Split s={data.split} joined={!!data.revenue} /> : null}
+        {data.finding ? <Finding f={data.finding} joined={!!(data.revenue || data.split)} /> : null}
+        <Stack d={data} joined={!!(data.revenue || data.split || data.finding)} />
+        <Shipped d={data} />
+        <Approach d={data} />
+        {data.quote ? <Quote q={data.quote} /> : null}
+        {/* Spaced like the quote it stands in for: the case study's section
+            padding, and 130px before the footer. */}
+        {reviews ? <Reviews feed={reviews} className="oeo-sec" style={{ paddingBottom: 130, scrollMarginTop: 96 }} /> : null}
+      </main>
       <Footer />
     </div>
   );
