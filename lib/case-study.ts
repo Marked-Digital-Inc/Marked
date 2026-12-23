@@ -227,8 +227,15 @@ export type CaseStudy = {
     compare?: {
       label: string;
       caption: string;
+      /** The two captures. Set both or neither: without them the slider draws
+       *  a placeholder wireframe. */
       beforeImage?: string;
       afterImage?: string;
+      /** Phone captures, shown at 720px wide and below. Set both or neither. */
+      beforeImageMobile?: string;
+      afterImageMobile?: string;
+      /** Where the divider starts, in percent from the left. Defaults to 50. */
+      start?: number;
       /** Alt text for the two captures, used only when the images are set. */
       beforeAlt: string;
       afterAlt: string;

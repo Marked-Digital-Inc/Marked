@@ -2798,6 +2798,28 @@
   outline-offset: 2px;
   opacity: 1;
 }
+/* With real captures the box takes their shape, so nothing is cropped, and the
+   divider goes dark because the pages behind it are white. */
+.oeo-compare--shots {
+  height: auto;
+  aspect-ratio: 1280 / 919;
+}
+.oeo-compare--shots .oeo-compare-divider {
+  background: #0a0b0a;
+}
+.oeo-compare--shots .oeo-compare-handle {
+  background: #0a0b0a;
+  color: #f3f5f2;
+}
+/* Tall on phones, so an upward or downward swipe has to keep scrolling. */
+.oeo-compare--shots .oeo-compare-range {
+  touch-action: pan-y;
+}
+@media (max-width: 720px) {
+  .oeo-compare--shots {
+    aspect-ratio: 390 / 737;
+  }
+}
 
 /* approach — sticky left column, phase blocks right */
 .oeo-approach {
