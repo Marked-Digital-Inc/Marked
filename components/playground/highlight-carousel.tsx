@@ -16,8 +16,10 @@
 // and opening it simply widens the window; the panel copy is laid out at the
 // open width from the start, so it never reflows while the card widens.
 //
-// ≤640px (container width) the row turns into a column: strips become short
-// horizontal bands and titles run horizontally.
+// ≤900px (viewport) the row turns into a column: strips become 64px horizontal
+// bands, titles run horizontally, and the open card takes the height left (the
+// registry's mobileHeight sets the total). The column can be taller than the
+// screen, so opening a card also scrolls it into view if it would land outside.
 //
 // Slides come from SLIDES below — swap images and copy there. Images are the
 // brand set in assets/pictures (500×624 portraits), imported statically so
@@ -115,12 +117,36 @@ function PlusIcon() {
   );
 }
 
+/** Height of the site's sticky top bar, plus a little air. */
+const TOP_CLEARANCE = 76;
+
+/** In the column layout, bring card `next` into view as it opens. Its resting
+ *  place is worked out up front (when an earlier card closes, everything below
+ *  it moves up), so the scroll runs alongside the animation, not after it. */
+function keepInView(row: HTMLElement, from: number, next: number) {
+  if (getComputedStyle(row).flexDirection !== "column") return;
+  const was = row.children[from].getBoundingClientRect();
+  const card = row.children[next].getBoundingClientRect();
+  const top = from < next ? card.top - (was.height - card.height) : card.top;
+  const bottom = top + was.height;
+  const by = top < TOP_CLEARANCE ? top - TOP_CLEARANCE : Math.min(Math.max(0, bottom + 12 - window.innerHeight), top - TOP_CLEARANCE);
+  if (by === 0) return;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollBy({ top: by, behavior: still ? "instant" : "smooth" });
+}
+
 export default function HighlightCarousel() {
   const [open, setOpen] = React.useState(0);
+  const rowRef = React.useRef<HTMLUListElement>(null);
+
+  const show = (i: number) => {
+    if (rowRef.current) keepInView(rowRef.current, open, i);
+    setOpen(i);
+  };
 
   return (
     <div className="pgx-hc" style={{ "--hc-n": SLIDES.length } as React.CSSProperties}>
-      <ul className="pgx-hc-row">
+      <ul ref={rowRef} className="pgx-hc-row">
         {SLIDES.map((s, i) => {
           const on = i === open;
           return (
@@ -129,10 +155,10 @@ export default function HighlightCarousel() {
               className={`pgx-hc-card${on ? " is-open" : ""}`}
               // The whole strip is a click target, as in the reference; the
               // "+" button below is the keyboard and screen-reader route.
-              onClick={on ? undefined : () => setOpen(i)}
+              onClick={on ? undefined : () => show(i)}
             >
               <div className="pgx-hc-img">
-                <Image src={s.img} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" draggable={false} priority={i === 0} />
+                <Image src={s.img} alt="" fill sizes="(max-width: 900px) 100vw, 50vw" draggable={false} priority={i === 0} />
               </div>
               <div className="pgx-hc-scrim" aria-hidden="true" />
               <span className="pgx-hc-label" aria-hidden="true">
@@ -165,7 +191,7 @@ export default function HighlightCarousel() {
                 aria-hidden={on || undefined}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setOpen(i);
+                  show(i);
                 }}
               >
                 <PlusIcon />

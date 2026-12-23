@@ -4094,6 +4094,18 @@ a.abt-tile--ig:hover img {
   background: #f3f5f2;
   container-type: size;
 }
+/* A component with a mobileHeight (see the registry) gets exactly that in its
+   frame, and in full screen makes the page scroll if the screen is shorter.
+   58px is the room the bar takes. */
+@media (max-width: 900px) {
+  .pg-frame[style*="--pg-mobile-h"] {
+    min-height: var(--pg-mobile-h);
+    max-height: var(--pg-mobile-h);
+  }
+  .pg-fs {
+    height: max(100svh, calc(var(--pg-mobile-h, 0px) + 58px));
+  }
+}
 .pg-fs-bar {
   position: fixed;
   top: 16px;
@@ -4330,56 +4342,72 @@ a.abt-tile--ig:hover img {
   cursor: default;
   transform: rotate(45deg);
 }
-/* Narrow: a column of horizontal bands. The open card gets the same six
-   shares, now of the height, and titles run horizontally. */
-@container (max-width: 640px) {
-  /* More shares here: the panel takes a bigger bite out of a short card. */
+/* Phones and small tablets: a column of horizontal bands. Every band is a fixed
+   --hc-strip tall, so it stays easy to read and tap, and the open card takes
+   whatever height is left. The host has to be tall enough for that: see mobileHeight in the
+   registry. Same breakpoint as the host's rules (.pg-frame, .pg-fs), so layout
+   and height always switch together; above it the strips are wide enough for
+   their buttons. */
+@media (max-width: 900px) {
   .pgx-hc {
-    --hc-pad: 10px;
-    --hc-share: 10;
-    --hc-open: calc((100cqh - 2 * var(--hc-pad) - (var(--hc-n) - 1) * var(--hc-gap)) * var(--hc-share) / (var(--hc-n) - 1 + var(--hc-share)));
+    --hc-pad: 0px;
+    --hc-gap: 6px;
+    --hc-strip: 64px;
+    --hc-open: calc(100cqh - (var(--hc-n) - 1) * (var(--hc-strip) + var(--hc-gap)));
+    inset: 12px;
+  }
+  /* Full screen: start below the floating back button. */
+  .pg-fs .pgx-hc {
+    top: 70px;
   }
   .pgx-hc-row {
     flex-direction: column;
   }
+  /* The band is the basis and only the open card grows, so opening one hands
+     the spare height from card to card. */
+  .pgx-hc-card {
+    flex: 0 0 var(--hc-strip);
+    border-radius: 10px;
+  }
+  .pgx-hc-card.is-open {
+    flex-grow: 1;
+  }
   .pgx-hc-img {
     top: 50%;
-    left: 0;
-    width: 100%;
+    width: min(100%, 340px);
     height: var(--hc-open);
-    transform: translateY(-50%) scale(1.06);
+    transform: translate(-50%, -50%) scale(1.06);
   }
   .pgx-hc-card:not(.is-open):hover .pgx-hc-img {
-    transform: translateY(-50%) scale(1.03);
+    transform: translate(-50%, -50%) scale(1.03);
   }
+  /* The panel covers the lower half, so the picture shrinks and centres in the
+     upper half. Like the lift above, this relies on the images' dark ground. */
   .pgx-hc-card.is-open .pgx-hc-img {
-    transform: translateY(-65%);
+    transform: translate(-50%, -75%) scale(0.74);
   }
   /* Band titles can land on a white letter, so the scrim is heavier here. */
   .pgx-hc-scrim {
     background: rgba(0, 0, 0, 0.62);
   }
   .pgx-hc-label {
-    left: 16px;
+    left: 18px;
     bottom: 50%;
     margin-left: 0;
+    font-size: 17px;
     transform: translateY(50%);
     writing-mode: horizontal-tb;
   }
   .pgx-hc-btn {
-    right: 8px;
-    bottom: 50%;
-    width: 30px;
-    height: 30px;
-    transform: translateY(50%);
+    right: 14px;
+    bottom: calc(50% - 18px);
   }
   .pgx-hc-card.is-open .pgx-hc-btn {
-    bottom: 12px;
-    transform: rotate(45deg);
+    bottom: 14px;
   }
   .pgx-hc-panel {
     min-height: 0;
-    padding: 16px 56px 16px 18px;
+    padding: 16px 60px 16px 18px;
   }
   .pgx-hc-copy {
     width: auto;

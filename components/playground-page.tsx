@@ -13,7 +13,7 @@ import { MD, C, navHref } from "@/lib/md";
 import { MarkLogo } from "@/components/shared";
 import { MobileMenu, NavCta } from "@/components/site-nav";
 import SiteFooter from "@/components/site-footer";
-import { PLAYGROUND, playgroundCategories, categoryId, type PlaygroundItem } from "@/components/playground/registry";
+import { PLAYGROUND, playgroundCategories, categoryId, mobileHeightVar, type PlaygroundItem } from "@/components/playground/registry";
 
 // Same compact chrome as book-page.tsx / about-page.tsx; the current-page
 // highlight rides on aria-current (.sg-navlink[aria-current] in marked.css).
@@ -94,7 +94,7 @@ function Section({ item }: { item: PlaygroundItem }) {
           Full screen
         </Link>
       </div>
-      <div className="pg-frame" style={{ height: item.previewHeight ?? 640 }}>
+      <div className="pg-frame" style={{ height: item.previewHeight ?? 640, ...mobileHeightVar(item) }}>
         <Component />
       </div>
     </section>

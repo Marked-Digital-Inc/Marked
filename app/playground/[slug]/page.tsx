@@ -4,7 +4,7 @@
 
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PLAYGROUND, playgroundItem } from "@/components/playground/registry";
+import { PLAYGROUND, playgroundItem, mobileHeightVar } from "@/components/playground/registry";
 import FullscreenBar from "@/components/playground/fullscreen-bar";
 
 export const dynamicParams = false;
@@ -32,7 +32,7 @@ export default async function PlaygroundFullscreen(props: PageProps<"/playground
   if (!item) notFound();
   const { Component } = item;
   return (
-    <div className="sg pg-fs">
+    <div className="sg pg-fs" style={mobileHeightVar(item)}>
       <FullscreenBar slug={item.slug} title={item.title} />
       <main className="pg-fs-stage">
         <Component />
