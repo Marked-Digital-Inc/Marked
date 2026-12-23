@@ -551,25 +551,30 @@ function Results({ d }: { d: CaseStudyData }) {
 const CH = { w: 1000, h: 388, base: 340, top: 66 };
 const yFor = (v: number, max: number) => CH.base - (v * (CH.base - CH.top)) / max;
 const xFor = (i: number, n: number) => (i * CH.w) / (n - 1);
-// Baseline of the marker label, near the top of the plot.
-const MARKER_Y = 66;
+// Baseline of the marker label: level with the top gridline's own label, clear
+// of the line itself.
+const MARKER_Y = CH.top - 8;
 // Chart units as a share of the plot box, for the HTML copies of the labels.
 const pctX = (x: number) => `${(x / CH.w) * 100}%`;
 const pctY = (y: number) => `${(y / CH.h) * 100}%`;
 
 // Always the first section of the tinted run when it renders, so it never joins.
 function RevenueChart({ r }: { r: NonNullable<CaseStudyData["revenue"]> }) {
-  const { series, engagementIndex: ei, gridlines, rangeLabel, heading, body, kicker, chartHead, ariaLabel, baseLabel, markerLabel, endLabel } = r;
+  const { series, comparison, engagementIndex: ei, gridlines, rangeLabel, heading, body, kicker, chartHead, ariaLabel, baseLabel, markerLabel, endLabel } = r;
   const scaleMax = gridlines[gridlines.length - 1];
   const yAt = (v: number) => yFor(v, scaleMax);
   const n = series.length;
   const pt = (p: { value: number }, i: number) => `${xFor(i, n).toFixed(1)},${yAt(p.value).toFixed(1)}`;
 
-  const pre = series.slice(0, ei + 1).map((p, i) => pt(p, i));
-  const post = series.slice(ei).map((p, i) => pt(p, i + ei));
+  // Grey is the run-up to the marker, or the comparison series when there is
+  // one; the accent line then starts at the first point instead of the marker.
+  const start = comparison ? 0 : ei;
+  const pre = (comparison ? comparison.series : series.slice(0, ei + 1)).map((p, i) => pt(p, i));
+  const post = series.slice(start).map((p, i) => pt(p, i + start));
   const preD = `M${pre.join(" L")}`;
   const postD = `M${post.join(" L")}`;
-  const areaD = `${postD} L${CH.w},${CH.base} L${xFor(ei, n).toFixed(1)},${CH.base} Z`;
+  const areaD = `${postD} L${CH.w},${CH.base} L${xFor(start, n).toFixed(1)},${CH.base} Z`;
+  const vs = comparison ? { label: comparison.label, y: yAt(comparison.series[n - 1].value) } : null;
   const markerX = xFor(ei, n);
   const last = series[n - 1];
 
@@ -631,6 +636,11 @@ function RevenueChart({ r }: { r: NonNullable<CaseStudyData["revenue"]> }) {
                   {baseLabel}
                 </text>
               ) : null}
+              {vs ? (
+                <text x={CH.w} y={vs.y - 10} textAnchor="end" style={{ ...mono, fontSize: 12, fill: C.faint }}>
+                  {vs.label}
+                </text>
+              ) : null}
               <circle className="oeo-pulse" cx={CH.w} cy={yAt(last.value)} r="5.5" style={{ fill: C.accent }} />
               <circle cx={CH.w} cy={yAt(last.value)} r="5.5" style={{ fill: C.accent }} />
               <text x={CH.w - 10} y={yAt(last.value) - 19} textAnchor="end" style={{ ...mono, fontSize: 13, fontWeight: 600, fill: C.text }}>
@@ -664,6 +674,11 @@ function RevenueChart({ r }: { r: NonNullable<CaseStudyData["revenue"]> }) {
               {baseLabel ? (
                 <span className="oeo-cl oeo-cl--base" style={{ left: pctX(markerX), top: pctY(yAt(series[ei].value)) }}>
                   {baseLabel}
+                </span>
+              ) : null}
+              {vs ? (
+                <span className="oeo-cl oeo-cl--vs" style={{ top: pctY(vs.y) }}>
+                  {vs.label}
                 </span>
               ) : null}
               <span className="oeo-cl-dot" style={{ top: pctY(yAt(last.value)) }} />
@@ -711,7 +726,8 @@ function Bars({
           <div className="oeo-mono" style={{ display: "flex", justifyContent: "space-between", gap: 12, fontSize: 12, fontWeight: 500, letterSpacing: "0.08em" }}>
             <span>{b.label}</span>
             <span>
-              {b.pct}%{b.note ? <span style={{ color: C.faint }}> · {b.note}</span> : null}
+              {b.value ?? `${b.pct}%`}
+              {b.note ? <span style={{ color: C.faint }}> · {b.note}</span> : null}
             </span>
           </div>
           <Bar pct={b.pct} delay={i * delayStep} accent={accentFirst ? i === 0 : undefined} />

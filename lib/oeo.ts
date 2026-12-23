@@ -5,20 +5,26 @@
 //   · the 46 cards of the brief (brief.objectives): number, group, title and
 //     body, word for word. The page shows the first nine and a "Show all"
 //     toggle reveals the rest; all 46 are in the server HTML.
-//   · the four year-over-year results (results.items): revenue +1,183%,
-//     orders +944%, sessions +938%, qualified leads +1,026% (+1,025.8%,
-//     shown to the whole percent like the others)
+//   · qualified leads +1,026% (+1,025.8%, shown to the whole percent like the
+//     others), from the client's reports: Jan to Sep 2026 against the same
+//     months in 2025. It keeps that window until a newer count comes in, which
+//     is why its `sub` differs from the other three results.
 //
-// All four compare Jan to Sep 2026 with the same months in 2025, from the
-// client's reports; each result's `sub` names its window. Revenue is the
-// single headline number and must read the same in the hero, the results grid,
-// the revenue chart and the homepage work slider (lib/md.ts → WORK[0].metric).
-// The client's dollar figures stay out of this file: the repo is public.
+// REAL, from the client's Shopify analytics, pulled 22 Dec 2026: Jan to Nov
+// 2026 against the same months in 2025.
+//   · revenue +1,474% (total sales), orders +1,071%, sessions +984% (traffic
+//     Shopify flags as bots left out)
+//   · the revenue chart, the ChatGPT panel and the channel shares
 //
-// PLACEHOLDER. Everything else numeric on the page lives in this file and is
-// marked below: the revenue series, the market/channel splits, the platform
-// list and the hero meta. The shipped pages are real (see `shipped` below).
-// Swap the values here and the page needs no other edit.
+// Each result's `sub` names its window. Revenue is the single headline number
+// and must read the same in the hero, the results grid, the revenue chart, the
+// homepage work slider (lib/md.ts → WORK[0].metric), the page description
+// (app/work/ontario-education-online/page.tsx) and public/llms.txt.
+// The client's dollar figures and order counts stay out of this file: the repo
+// is public.
+//
+// PLACEHOLDER, marked below: the platform list and the hero meta. The shipped
+// pages are real (see `shipped` below).
 //
 // No client quote: the page closes with the Google reviews section from the
 // homepage, fed in by app/work/ontario-education-online/page.tsx.
@@ -36,10 +42,10 @@ export const OEO: CaseStudy = {
   timeline: "Since Jan 2026",
 
   h1: { before: "From first search, to ", underlined: "enrolment", after: "." },
-  sub: "Ontario Education Online had never run a digital marketing program. In nine months, Marked built the whole system: search ads for every course, AI discovery that gets the school cited by ChatGPT and other assistants, a website rebuilt to convert, and tracking that shows which channels produce enrolments.",
+  sub: "Ontario Education Online started 2026 without a digital marketing program. In eleven months, Marked built the whole system: search ads for every course, AI discovery that gets the school cited by ChatGPT and other assistants, a website rebuilt to convert, and tracking that shows which channels produce enrolments.",
 
   // REAL: the headline number, repeated as the first cell of results.items.
-  headlineStat: { value: 1183, prefix: "+", suffix: "%", label: ["REVENUE", "YEAR OVER YEAR"] },
+  headlineStat: { value: 1474, prefix: "+", suffix: "%", label: ["REVENUE", "YEAR OVER YEAR"] },
   scrollCue: "Scroll to the brief",
 
   brief: {
@@ -329,94 +335,119 @@ export const OEO: CaseStudy = {
 
   results: {
     kicker: "/ 02 · The results",
-    heading: "Nine months in.",
-    // REAL: all four figures are client-reported, year over year.
+    heading: "Eleven months in.",
+    // REAL: all four figures, year over year. Sources and windows are at the top.
     items: [
-      { label: "REVENUE", value: 1183, prefix: "+", suffix: "%", sub: "Jan to Sep 2026 vs. 2025, all markets", lead: true },
-      { label: "ORDERS", value: 944, prefix: "+", suffix: "%", sub: "Course enrolments, Jan to Sep 2026 vs. 2025" },
-      { label: "SESSIONS", value: 938, prefix: "+", suffix: "%", sub: "Sitewide traffic, Jan to Sep 2026 vs. 2025" },
+      { label: "REVENUE", value: 1474, prefix: "+", suffix: "%", sub: "Jan to Nov 2026 vs. 2025", lead: true },
+      { label: "ORDERS", value: 1071, prefix: "+", suffix: "%", sub: "Course enrolments, Jan to Nov 2026 vs. 2025" },
+      { label: "SESSIONS", value: 984, prefix: "+", suffix: "%", sub: "Sitewide traffic, Jan to Nov 2026 vs. 2025" },
       { label: "QUALIFIED LEADS", value: 1026, prefix: "+", suffix: "%", sub: "Marketing-qualified, Jan to Sep 2026 vs. 2025" },
     ],
   },
 
   revenue: {
     kicker: "/ 03 · Revenue",
-    // REAL: +1,183%, Jan to Sep 2026 vs. the same months in 2025 (12.8 times
+    // REAL: +1,474%, Jan to Nov 2026 vs. the same months in 2025 (15.7 times
     // the revenue). Same number as the headline stat and results.items[0]; the
     // chart must not tell a different story from the grid above it.
-    heading: "Revenue up 1,183% year over year.",
-    body: "The first campaigns went live in January, the course pages were rebuilt through the spring, and AI optimization went on top of both. January to September brought in 12.8 times the revenue of the same months in 2025.",
-    chartHead: "Online revenue, indexed. Engagement start = 100",
-    rangeLabel: "JUL 2025 TO SEP 2026",
+    heading: "Revenue up 1,474% year over year.",
+    body: "The first campaigns went live in January, the course pages were rebuilt through the spring, and AI optimization went on top of both. Revenue passed the whole of 2025 in May, and January to November brought in 15.7 times as much as the same months a year earlier.",
+    // Non-breaking spaces, so "2025 = 100" stays together when a phone wraps it.
+    chartHead: "Revenue, running total. 2025\u00a0=\u00a0100",
+    rangeLabel: "JANUARY TO NOVEMBER",
     ariaLabel:
-      "Monthly online revenue indexed to 100 at the January 2026 engagement start, July 2025 to September 2026, rising to +1,183% by September 2026.",
-    // Indexed, not absolute: 100 is the monthly run rate at engagement start
-    // (Jan 2026, index 6). Everything before it is the flat baseline. The final
-    // point is 1283, i.e. +1,183%, and it must stay consistent with `endLabel`.
-    // PLACEHOLDER: the months in between are illustrative. To publish real
-    // figures, keep them indexed: divide each month by the Jan 2026 month and
-    // multiply by 100.
-    baseLabel: "INDEX 100",
-    engagementIndex: 6,
-    markerLabel: "ENGAGEMENT BEGINS",
-    endLabel: "+1,183%",
-    gridlines: [400, 800, 1200],
+      "Running total of online revenue from January to November, indexed so that 2025 ends at 100. 2026 passes the whole of 2025 in May and ends November at 1,574, up 1,474% year over year.",
+    // REAL, and indexed rather than absolute: each month's running total over
+    // the Jan to Nov 2025 total, times 100. A running total is used because its
+    // end point is the headline number: 1574 is +1,474%, and it must stay
+    // consistent with `endLabel`. To refresh it, move both years to the same
+    // new end month and divide by the new 2025 total.
+    // The marker is the first month whose total is above all twelve months of
+    // 2025, not just the eleven drawn here.
+    engagementIndex: 4,
+    markerLabel: "PASSED ALL OF 2025",
+    endLabel: "2026 · +1,474%",
+    gridlines: [500, 1000, 1500],
+    comparison: {
+      label: "2025",
+      series: [
+        { label: "JAN", value: 0 },
+        { label: "FEB", value: 15 },
+        { label: "MAR", value: 19 },
+        { label: "APR", value: 21 },
+        { label: "MAY", value: 29 },
+        { label: "JUN", value: 40 },
+        { label: "JUL", value: 60 },
+        { label: "AUG", value: 61 },
+        { label: "SEP", value: 83 },
+        { label: "OCT", value: 98 },
+        { label: "NOV", value: 100 },
+      ],
+    },
     series: [
-      { label: "JUL '25", value: 96 },
-      { label: "AUG '25", value: 100 },
-      { label: "SEP '25", value: 97 },
-      { label: "OCT '25", value: 99 },
-      { label: "NOV '25", value: 101 },
-      { label: "DEC '25", value: 98 },
-      { label: "JAN '26", value: 100 },
-      { label: "FEB '26", value: 128 },
-      { label: "MAR '26", value: 172 },
-      { label: "APR '26", value: 244 },
-      { label: "MAY '26", value: 352 },
-      { label: "JUN '26", value: 476 },
-      { label: "JUL '26", value: 648 },
-      { label: "AUG '26", value: 905 },
-      { label: "SEP '26", value: 1283 },
+      { label: "JAN", value: 18 },
+      { label: "FEB", value: 45 },
+      { label: "MAR", value: 77 },
+      { label: "APR", value: 101 },
+      { label: "MAY", value: 151 },
+      { label: "JUN", value: 244 },
+      { label: "JUL", value: 387 },
+      { label: "AUG", value: 757 },
+      { label: "SEP", value: 1063 },
+      { label: "OCT", value: 1274 },
+      { label: "NOV", value: 1574 },
     ],
   },
 
   split: {
     kicker: "/ 04 · Traffic",
-    heading: "Sessions up 938% YoY.",
-    body: "Paid search and social opened the new markets. Organic and email keep compounding them.",
-    // PLACEHOLDER: market split and the at-start footnote.
+    heading: "Sessions up 984% YoY.",
+    body: "Paid search brought the volume. Organic and AI search keep compounding it.",
+    // REAL, Jan to Nov 2026 vs. 2025: unpaid visits from ChatGPT (its ads are
+    // left out), and the orders with at least one of those visits on the way,
+    // which is Shopify's any-click attribution. Growth from a small base, so
+    // describe it as a trend and never as scale. Bars are drawn to scale
+    // against the larger figure.
     primary: {
-      label: "Sessions by market",
+      label: "ChatGPT referrals, year over year",
       bars: [
-        { label: "INTERNATIONAL", pct: 57 },
-        { label: "CANADA", pct: 43 },
+        { label: "VISITS", pct: 100, value: "+1,407%" },
+        { label: "ENROLMENTS WITH A CHATGPT VISIT", pct: 87, value: "+1,225%" },
       ],
-      footnote: "INTERNATIONAL SHARE AT ENGAGEMENT START: 4%",
+      footnote: "VISITS UP EVERY MONTH FROM JANUARY TO NOVEMBER",
     },
-    // PLACEHOLDER: channel shares and YoY deltas.
+    // REAL, Jan to Nov 2026 vs. 2025. The shares stop short of 100: the rest is
+    // email, untagged social links and other referrals. The two paid channels
+    // had next to no traffic in 2025, so they carry last year's share instead
+    // of a growth rate.
     secondary: {
       label: "Sessions by channel, share of total",
       bars: [
-        { label: "PAID SEARCH", pct: 38, note: "NEW CHANNEL" },
-        { label: "PAID SOCIAL", pct: 24, note: "NEW CHANNEL" },
-        { label: "ORGANIC", pct: 21, note: "+310% YOY" },
-        { label: "EMAIL & SMS", pct: 10, note: "+540% YOY" },
-        { label: "DIRECT", pct: 7, note: "+96% YOY" },
+        { label: "PAID SEARCH", pct: 52, note: "1% IN 2025" },
+        { label: "PAID SOCIAL", pct: 18, note: "UNDER 1% IN 2025" },
+        { label: "DIRECT", pct: 17, note: "+256% YOY" },
+        { label: "ORGANIC SEARCH", pct: 8, note: "+154% YOY" },
+        { label: "CHATGPT", pct: 2, note: "+1,407% YOY" },
       ],
     },
   },
 
   stack: {
     kicker: "/ 05 · The stack",
-    heading: "14 platforms. One system.",
+    heading: "17 platforms. One system.",
     body: "All of it wired together, so a dollar of media, a page build and an email report into the same view of growth.",
     // PLACEHOLDER: confirm the actual engagement stack. Each entry must match
     // a `name` in STACK_TOOLS (lib/md.ts); the logo, brand colour and role all
     // come from there, so these tiles stay identical to the /stack page.
+    // ChatGPT's ads aren't on the /stack roster, so that tile is spelled out.
+    // Keep the count in the heading equal to `platforms.length`.
     platforms: [
       "Shopify",
       "Google Ads",
       "Meta Ads",
+      "TikTok Ads",
+      "Reddit Ads",
+      { name: "ChatGPT Ads", role: "AI assistant ads", color: "#10A37F", mono: "GPT" },
       "Klaviyo",
       "Google Analytics",
       "Google Tag Manager",
@@ -442,7 +473,7 @@ export const OEO: CaseStudy = {
     // the full-time card shows the grade pricing grid and the virtual classroom
     // card shows the Gemini Notebook step. When the site changes, recapture the
     // set whole rather than mixing old and new captures.
-    heading: "Nine page builds in nine months.",
+    heading: "Nine page builds in eleven months.",
     body: "A new homepage, the category and course templates behind every course, and the pages that answer families' biggest questions, each designed, shipped and instrumented by the same team.",
     scrollHint: "Scroll →",
     pages: [
@@ -450,7 +481,7 @@ export const OEO: CaseStudy = {
       { name: "Category pages", type: "COLLECTION TEMPLATE", thumb: "grid", image: "/work/ontario-education-online/grade-12.jpg", href: "https://ontarioeducationonline.ca/collections/grade-12" },
       { name: "Enhanced product pages", type: "COURSE TEMPLATE", thumb: "split", image: "/work/ontario-education-online/chemistry-grade-12.jpg", href: "https://ontarioeducationonline.ca/products/chemistry-grade-12-university" },
       { name: "Full-time enrolment", type: "PROGRAM", thumb: "profile", image: "/work/ontario-education-online/full-time-enrolment.jpg", href: "https://ontarioeducationonline.ca/pages/full-time-enrolment" },
-      { name: "International students", type: "MARKET", thumb: "hero", image: "/work/ontario-education-online/international-students.jpg", href: "https://ontarioeducationonline.ca/pages/international-students" },
+      { name: "International students", type: "LANDING PAGE", thumb: "hero", image: "/work/ontario-education-online/international-students.jpg", href: "https://ontarioeducationonline.ca/pages/international-students" },
       { name: "PLAR assessment", type: "SERVICE", thumb: "form", image: "/work/ontario-education-online/plar-assessment.jpg", href: "https://ontarioeducationonline.ca/pages/plar-assessment" },
       { name: "FAQ", type: "ANSWERS BY TOPIC", thumb: "list", image: "/work/ontario-education-online/faq.jpg", href: "https://ontarioeducationonline.ca/pages/frequently-asked-questions" },
       { name: "Reviews", type: "SOCIAL PROOF", thumb: "list", image: "/work/ontario-education-online/reviews.jpg", href: "https://ontarioeducationonline.ca/pages/reviews" },
@@ -476,22 +507,22 @@ export const OEO: CaseStudy = {
         n: "01",
         title: "Diagnose",
         period: "Q1 2026",
-        body: "A full-funnel audit across analytics, tracking, market sizing and keywords. It showed us where the demand already was, and what the site couldn't yet convert.",
+        body: "A full-funnel audit across analytics, tracking, market sizing and keywords, with the first search campaigns live from January. It showed us where the demand already was, and what the site couldn't yet convert.",
         bullets: ["TRACKING & ANALYTICS REBUILT", "MARKET + KEYWORD SIZING", "CONVERSION AUDIT"],
       },
       {
         n: "02",
         title: "Engineer",
         period: "Q2 2026",
-        body: "The brand's first paid media program went live, the course pages were rebuilt around enrolment, and AI went into bidding, budgets and reporting.",
-        bullets: ["FIRST PAID CAMPAIGNS LIVE", "COURSE PAGES REBUILT TO ENROL", "AI BIDDING + REPORTING WIRED"],
+        body: "Paid media expanded from search into social, the course pages were rebuilt around enrolment, and AI went into bidding, budgets and reporting.",
+        bullets: ["PAID SOCIAL ADDED TO SEARCH", "COURSE PAGES REBUILT TO ENROL", "AI BIDDING + REPORTING WIRED"],
       },
       {
         n: "03",
         title: "Compound",
         period: "Q3 2026 →",
-        body: "We test weekly across pages, media and email, add markets each quarter, and put every win back into media.",
-        bullets: ["WEEKLY TEST CADENCE", "NEW MARKETS QUARTERLY", "WINS REINVESTED INTO MEDIA"],
+        body: "We test weekly across pages, media and email, add channels each quarter, and put every win back into media.",
+        bullets: ["WEEKLY TEST CADENCE", "NEW CHANNELS QUARTERLY", "WINS REINVESTED INTO MEDIA"],
       },
     ],
   },
