@@ -2066,7 +2066,7 @@
   overflow: visible;
 }
 /* The floor eases below ~355px (18vw) so a seven-character figure like
-   "+1,183%" still fits a 320px phone; wider screens are unchanged. */
+   "+1,474%" still fits a 320px phone; wider screens are unchanged. */
 .oeo-hero-stat {
   font-size: clamp(min(64px, 18vw), 8vw, 118px);
   font-weight: 800;
@@ -2181,7 +2181,7 @@
   background: #0a0b0a;
   padding: 40px 30px;
 }
-/* Sized to the widest stat ("+1,183%") against the narrowest cell the 4-up
+/* Sized to the widest stat ("+1,474%") against the narrowest cell the 4-up
    grid produces at the 1240px container. The cells stop growing there while
    3.5vw keeps going, so the cap holds the widest figure inside its cell; the
    reference's 64px step overflowed every cell, not just the long one. */
@@ -2279,6 +2279,11 @@
   }
   .oeo-cl--base {
     transform: translate(calc(-100% - 10px), calc(-100% - 9px));
+  }
+  /* The comparison line's label, over its last point. */
+  .oeo-cl--vs {
+    right: 0;
+    transform: translateY(calc(-100% - 7px));
   }
   .oeo-cl--end {
     right: 0;
@@ -2451,7 +2456,9 @@
 /* traffic — two columns of bars */
 .oeo-traffic {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  /* min() lets a column go below 320px on the narrowest phones, where the
+     figures at the right edge would otherwise be cut off. */
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
   gap: 60px 90px;
   align-items: start;
 }
@@ -2572,6 +2579,9 @@
 
 /* shipped page builds — horizontal scroller */
 .oeo-scroller {
+  /* Holds the cards' .oeo-sr labels. They're absolutely positioned, so without
+     this they escape the overflow below and the whole page scrolls sideways. */
+  position: relative;
   margin-top: 52px;
   display: flex;
   gap: 18px;

@@ -39,10 +39,14 @@ export type Result = {
  */
 export type SeriesPoint = { label: string; value: number };
 
-export type Bar = { label: string; pct: number; note?: string };
+/** One bar. `pct` sets its width and, unless there's a `value`, the figure
+ *  printed beside it. `value` prints instead when the real figure can't be a
+ *  width, e.g. growth over 100%: set `pct` to scale against the largest bar in
+ *  the group so the lengths still compare. */
+export type Bar = { label: string; pct: number; value?: string; note?: string };
 
-/** A titled set of bars. `pct` sets the bar width, so every value has to be
- *  0 to 100: shares of a total work, growth rates only if they stay under 100. */
+/** A titled set of bars. Every `pct` has to be 0 to 100: shares of a total
+ *  work, growth rates only if they stay under 100 or print a `value`. */
 export type BarGroup = { label: string; bars: Bar[]; footnote?: string };
 
 /** A platform on the case study's stack. A name resolves against STACK_TOOLS
@@ -158,10 +162,15 @@ export type CaseStudy = {
     baseLabel?: string;
     /** Index into `series` where the engagement (or the period of interest)
      *  starts. Everything before it draws in muted grey as the baseline; the
-     *  accent line and its gradient area start here. */
+     *  accent line and its gradient area start here. With a `comparison`, it
+     *  only places the marker. */
     engagementIndex: number;
     markerLabel: string;
-    /** Label pinned to the final point, e.g. "+1,183%" or "$20.9M". */
+    /** Optional second line on the same axis, e.g. the year before. It draws in
+     *  the muted grey, `label` pinned to its last point, and the accent line
+     *  then runs the full width. Needs as many points as `series`. */
+    comparison?: { label: string; series: SeriesPoint[] };
+    /** Label pinned to the final point, e.g. "+1,474%" or "$20.9M". */
     endLabel: string;
     /** Horizontal reference lines, in index units. The largest one sets the
      *  vertical scale; points above it use the chart's headroom. */
