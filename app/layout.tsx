@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import Script from "next/script";
 import "./globals.css";
 import "./marked.css";
@@ -55,10 +55,15 @@ const JSON_LD = {
   ],
 };
 
-const jakarta = Plus_Jakarta_Sans({
+// Plus Jakarta Sans (SIL OFL), kept in the repo rather than loaded through
+// next/font/google: that downloads the font on every build, and a failed
+// download fails the whole deploy. This is Google's own latin variable file,
+// so one file covers every weight. Characters outside latin use the fallback.
+const jakarta = localFont({
+  src: "../assets/fonts/PlusJakartaSans-latin.woff2",
   variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "400 800",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
