@@ -6,10 +6,6 @@
 
 import React from "react";
 import { useLenis } from "lenis/react";
-import { iconPath } from "@/lib/icons";
-import { geoGraticule10, geoOrthographic, geoPath } from "d3-geo";
-import { feature } from "topojson-client";
-import landTopo from "world-atlas/land-110m.json";
 
 /* ------------------------------------------------------------- HOOKS */
 
@@ -66,27 +62,6 @@ export function useScrollSync() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [lenis]);
 
-  return ref;
-}
-
-// Reveal-on-mount: flips data-animate on after mount so the CSS
-// `.reveal` transitions run once, with a timeout fallback.
-export function useReveal<T extends HTMLElement = HTMLDivElement>() {
-  const ref = React.useRef<T | null>(null);
-  React.useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const id = requestAnimationFrame(() => {
-      if (ref.current) ref.current.setAttribute("data-animate", "on");
-    });
-    const t = setTimeout(() => {
-      if (ref.current) ref.current.setAttribute("data-animate", "on");
-    }, 700);
-    return () => {
-      cancelAnimationFrame(id);
-      clearTimeout(t);
-    };
-  }, []);
   return ref;
 }
 
@@ -260,100 +235,6 @@ export function CountUp({
 
 /* ------------------------------------------------------------ VISUAL BITS */
 
-// Spinning earth for the hero — continent outlines + a graticule rendered to
-// canvas with an orthographic projection, in the brand green. Rotation is
-// driven by scroll: scrolling advances the projection's longitude so the
-// globe turns. Land data is a low-res world coastline (~55KB topojson)
-// bundled at build time, so there's no runtime fetch.
-const GLOBE_GREEN = "31, 168, 95"; // brand accent #1FA85F as rgb triple
-
-export function ScrollGlobe() {
-  const wrapRef = React.useRef<HTMLDivElement | null>(null);
-  const canvasRef = React.useRef<HTMLCanvasElement | null>(null);
-  const syncRef = useScrollSync();
-  React.useEffect(() => {
-    const wrap = wrapRef.current;
-    const canvas = canvasRef.current;
-    if (!wrap || !canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const topo = landTopo as any;
-    const land = feature(topo, topo.objects.land);
-    const graticule = geoGraticule10();
-    const sphere = { type: "Sphere" } as const;
-    const projection = geoOrthographic().clipAngle(90).precision(0.4);
-    const path = geoPath(projection, ctx);
-    const tilt = 18; // northward tilt, degrees
-
-    let size = 0;
-    let dpr = 1;
-    const draw = () => {
-      projection.rotate([window.scrollY * 0.15, -tilt]);
-      ctx.save();
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, size, size);
-      // faint sphere fill so the front hemisphere reads as a solid earth
-      ctx.beginPath();
-      path(sphere);
-      ctx.fillStyle = `rgba(${GLOBE_GREEN}, 0.05)`;
-      ctx.fill();
-      // graticule (meridians + parallels)
-      ctx.beginPath();
-      path(graticule);
-      ctx.strokeStyle = `rgba(${GLOBE_GREEN}, 0.2)`;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-      // continents
-      ctx.beginPath();
-      path(land);
-      ctx.fillStyle = `rgba(${GLOBE_GREEN}, 0.13)`;
-      ctx.fill();
-      ctx.strokeStyle = `rgba(${GLOBE_GREEN}, 0.85)`;
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-      // crisp silhouette
-      ctx.beginPath();
-      path(sphere);
-      ctx.strokeStyle = `rgba(${GLOBE_GREEN}, 0.9)`;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.restore();
-    };
-
-    const resize = () => {
-      size = wrap.clientWidth;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(size * dpr);
-      canvas.height = Math.round(size * dpr);
-      canvas.style.width = `${size}px`;
-      canvas.style.height = `${size}px`;
-      projection.scale(size / 2 - 2).translate([size / 2, size / 2]);
-      draw();
-    };
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    resize();
-    const ro = new ResizeObserver(resize);
-    ro.observe(wrap);
-    // Already inside Lenis's frame — draw straight through rather than
-    // deferring to a rAF of our own.
-    if (!reduce) syncRef.current = draw;
-    return () => {
-      ro.disconnect();
-      syncRef.current = null;
-    };
-  }, [syncRef]);
-
-  return (
-    <div className="mk-globe" aria-hidden="true" ref={wrapRef}>
-      <div className="mk-globe-halo" />
-      <canvas className="mk-globe-canvas" ref={canvasRef} />
-    </div>
-  );
-}
-
 export function MarkLogo({ size = 26, color = "currentColor", accent }: { size?: number; color?: string; accent?: string }) {
   // A confident "M" / target mark — concentric strokes through a slash.
   return (
@@ -381,89 +262,5 @@ export function ArrowIcon() {
     <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
       <path d={Icon.arrow} />
     </svg>
-  );
-}
-
-export function hexToRgba(hex: string, a: number) {
-  const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || "");
-  if (!m) return hex;
-  return `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${a})`;
-}
-
-// Custom brand logos live in /public/logos/<slug>.svg. We preload the file
-// and only return its URL once it loads — so a missing file simply falls
-// through to the next option with no broken-image flash.
-export function localLogoUrl(slug?: string) {
-  return slug ? `/logos/${slug}.svg` : undefined;
-}
-
-export function useLocalLogo(slug?: string): string | null {
-  const [url, setUrl] = React.useState<string | null>(null);
-  React.useEffect(() => {
-    const href = localLogoUrl(slug);
-    if (!href) return; // no slug → stays on the null fallback
-    let alive = true;
-    const img = new Image();
-    img.onload = () => alive && setUrl(href);
-    img.onerror = () => alive && setUrl(null);
-    img.src = href;
-    return () => {
-      alive = false;
-    };
-  }, [slug]);
-  return url;
-}
-
-// Renders a Simple Icons single-path brand glyph (24×24 viewBox) in a color.
-export function BrandLogo({ path, color, size = 24 }: { path: string; color: string; size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill={color} aria-hidden="true" focusable="false">
-      <path d={path} />
-    </svg>
-  );
-}
-
-// The platform logo chip: a brand-tinted rounded square holding the vendor's
-// mark, falling back through local SVG → Simple Icons glyph → monogram. Shared
-// by the stack page and the case studies so a platform looks the same wherever
-// it appears. Proportions are derived from `size`, which keeps the 52px tile
-// (stack page) and smaller variants visually identical.
-export function ToolLogo({
-  tool,
-  size = 52,
-}: {
-  tool: { color: string; mono: string; icon?: string; localLogo?: string };
-  size?: number;
-}) {
-  const localUrl = useLocalLogo(tool.localLogo);
-  const logo = iconPath(tool.icon);
-  const monoSize = tool.mono.length >= 3 ? size * 0.27 : tool.mono.length === 2 ? size * 0.37 : size * 0.46;
-  return (
-    <div
-      style={{
-        width: size,
-        height: size,
-        borderRadius: Math.round(size / 4),
-        flex: "none",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: hexToRgba(tool.color, 0.14),
-        border: `1px solid ${hexToRgba(tool.color, 0.3)}`,
-        color: tool.color,
-        fontWeight: 800,
-        fontSize: Math.round(monoSize),
-        letterSpacing: "-0.02em",
-      }}
-    >
-      {localUrl ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={localUrl} alt="" width={Math.round(size * 0.54)} height={Math.round(size * 0.54)} style={{ objectFit: "contain" }} />
-      ) : logo ? (
-        <BrandLogo path={logo} color={tool.color} size={Math.round(size * 0.5)} />
-      ) : (
-        tool.mono
-      )}
-    </div>
   );
 }

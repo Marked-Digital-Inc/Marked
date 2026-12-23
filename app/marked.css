@@ -346,6 +346,12 @@
   width: 100%;
   height: 100%;
   filter: drop-shadow(0 0 40px rgba(31, 168, 95, 0.18));
+  /* Fades in once scroll-globe.tsx has drawn the first frame. */
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.mk-globe-canvas.is-drawn {
+  opacity: 1;
 }
 @media (max-width: 980px) {
   .mk-globe {
@@ -1044,6 +1050,7 @@
   height: 80vh;
   border-radius: 25px;
   overflow: hidden;
+  background: #0a0b0a;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1056,6 +1063,12 @@
 .sg-work-card:focus-visible {
   outline: 2px solid #1fa85f;
   outline-offset: 4px;
+}
+/* Card photo + vignette (components/work-photo.tsx). */
+.mk-work-photo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 /* Blueprint grid texture — same two scales as the approach-page sheet
    (.apr-grid), dialled down and faded out toward the card's lower edge. */
@@ -1073,7 +1086,7 @@
   mask-image: radial-gradient(120% 95% at 50% 0%, #000, transparent 76%);
 }
 /* The 0.3 dark layer sits between the card artwork and the copy, so swapping
-   the gradient for a photograph is a one-line change in lib/md.ts. */
+   a photograph is a one-line change in lib/md.ts. */
 .sg-work-shade {
   position: absolute;
   inset: 0;
@@ -1205,26 +1218,38 @@
     transition: none;
   }
 }
+/* Hero entrance. Pure CSS so it starts with the first paint instead of waiting
+   for the page's JavaScript. The headline and intro (.rise) only move, never
+   fade: they're the largest thing on screen, so on a slow phone holding them
+   at opacity 0 is what made the page feel (and score) slow to load. */
 .sg .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.75s cubic-bezier(0.2, 0.7, 0.3, 1), transform 0.75s cubic-bezier(0.2, 0.7, 0.3, 1);
+  animation: sg-hero-reveal 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
 }
-.sg .reveal.d1 {
-  transition-delay: 0.08s;
+.sg .rise {
+  animation: sg-hero-rise 0.75s cubic-bezier(0.2, 0.7, 0.3, 1) backwards;
 }
-.sg .reveal.d2 {
-  transition-delay: 0.16s;
+@keyframes sg-hero-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
 }
-.sg .reveal.d3 {
-  transition-delay: 0.24s;
+@keyframes sg-hero-rise {
+  from {
+    transform: translateY(22px);
+  }
 }
-.sg .reveal.d4 {
-  transition-delay: 0.32s;
+.sg .d1 {
+  animation-delay: 0.08s;
 }
-.sg[data-animate="on"] .reveal {
-  opacity: 1;
-  transform: none;
+.sg .d2 {
+  animation-delay: 0.16s;
+}
+.sg .d3 {
+  animation-delay: 0.24s;
+}
+.sg .d4 {
+  animation-delay: 0.32s;
 }
 .sg-approach-grid {
   display: grid;
@@ -2033,6 +2058,16 @@
   line-height: 1;
   color: #1fa85f;
   font-variant-numeric: tabular-nums;
+}
+/* Holds a counting number's final width from the start, so the text beside it
+   doesn't get pushed onto a new line partway through the count. */
+.oeo-count {
+  display: inline-grid;
+}
+.oeo-count::after {
+  content: attr(data-final);
+  height: 0;
+  visibility: hidden;
 }
 .oeo-meta {
   display: grid;
@@ -2893,9 +2928,11 @@
 
 /* ------------------------------------------------ reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .sg .reveal {
-    opacity: 1;
-    transform: none;
+  .sg .reveal,
+  .sg .rise {
+    animation: none;
+  }
+  .mk-globe-canvas {
     transition: none;
   }
   .stk-reveal {
@@ -3418,17 +3455,17 @@ a.abt-tile--ig:hover img {
 .abt-tile--case {
   min-height: 280px;
 }
-/* Photo backgrounds only: a scrim rising from the foot of the tile, where the
+/* Over the photo: a scrim rising from the foot of the tile, where the
    industry, name and metric sit, so they keep their contrast over a bright
-   photograph. Gradient tiles are already dark and don't get it. */
-.abt-tile--photo::before {
+   photograph. */
+.abt-tile--photo .mk-work-photo::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(0deg, rgba(10, 11, 10, 0.88) 0%, rgba(10, 11, 10, 0.7) 45%, rgba(10, 11, 10, 0) 85%);
 }
-.abt-tile--photo > * {
+.abt-tile--photo > :not(.mk-work-photo) {
   position: relative;
 }
 .abt-case-industry {

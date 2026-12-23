@@ -21,7 +21,7 @@
 
 import React from "react";
 import { C } from "@/lib/md";
-import { iconPath } from "@/lib/icons";
+import { PROFILE_ICONS } from "@/lib/profile-icons";
 import { useInView } from "@/components/shared";
 import type { Review, ReviewFeed } from "@/lib/reviews";
 
@@ -107,7 +107,7 @@ function Stars({ value, size, className }: { value: number; size: number; classN
 function GoogleMark({ size }: { size: number }) {
   return (
     <svg className="sg-rev-g" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d={iconPath("google")} fill="currentColor" />
+      <path d={PROFILE_ICONS.google} fill="currentColor" />
     </svg>
   );
 }

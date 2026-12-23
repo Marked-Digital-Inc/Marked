@@ -5,14 +5,24 @@
 // Ported from the Claude Design handoff (home-signal.jsx).
 
 import React from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { MD, C, STACK_TOOLS, STACK_CATS, WORK, navHref } from "@/lib/md";
-import { ArrowIcon, CountUp, MarkLogo, ScrollGlobe, Swap, useInView, useMagnetic, useReveal, useRotate, useScrollSync } from "@/components/shared";
-import { ExpansionPlanner, GrowthCalc, WorkflowField } from "@/components/interactive";
+import { ArrowIcon, CountUp, MarkLogo, Swap, useInView, useMagnetic, useRotate, useScrollSync } from "@/components/shared";
+import ScrollGlobe from "@/components/scroll-globe";
+import WorkPhoto from "@/components/work-photo";
+import { ExpansionPlanner, GrowthCalc } from "@/components/interactive";
 import { MobileMenu, NavCta } from "@/components/site-nav";
 import SiteFooter from "@/components/site-footer";
 import Reviews from "@/components/home-reviews";
 import type { ReviewFeed } from "@/lib/reviews";
+
+// The platform field is a canvas far down the page that needs every platform
+// logo, so its code loads as it comes within reach (see Architecture).
+const WorkflowField = dynamic(() => import("@/components/workflow-field"), {
+  ssr: false,
+  loading: () => <div className="sg-embed-canvas" />,
+});
 
 function Nav() {
   return (
@@ -51,12 +61,12 @@ function Hero() {
     <div className="sg-hero-shell">
       <ScrollGlobe />
       <header className="sg-wrap sg-hero" style={{ paddingTop: 100, paddingBottom: 64 }}>
-      <h1 className="sg-h1 reveal d1" style={{ position: "relative", fontWeight: 700, margin: 0, maxWidth: 1000 }}>
+      <h1 className="sg-h1 rise d1" style={{ position: "relative", fontWeight: 700, margin: 0, maxWidth: 1000 }}>
         {h.h1[0]}
         <br />
         <span style={{ color: C.muted }}>{h.h1[1]}</span>
       </h1>
-      <p className="reveal d2" style={{ position: "relative", color: C.muted, fontSize: 20, lineHeight: 1.55, maxWidth: 580, marginTop: 34 }}>
+      <p className="rise d2" style={{ position: "relative", color: C.muted, fontSize: 20, lineHeight: 1.55, maxWidth: 580, marginTop: 34 }}>
         {h.sub}
       </p>
       <div className="reveal d3" style={{ position: "relative", display: "flex", gap: 14, marginTop: 38, flexWrap: "wrap" }}>
@@ -191,8 +201,10 @@ function SelectedWork() {
           };
           const body = (
             <>
+              {/* The photo covers a tall, narrow card on phones, so it's drawn
+                  wider than the viewport there. */}
+              <WorkPhoto photo={item.photo} sizes="(max-width: 768px) 160vw, 100vw" />
               <span className="sg-work-texture" aria-hidden="true" />
-              {/* Kept in the DOM so real case photography drops in behind it. */}
               <span className="sg-work-shade" aria-hidden="true" />
               <span className="sg-work-body">
                 <span className="sg-work-n">{String(i + 1).padStart(2, "0")}</span>
@@ -221,7 +233,6 @@ function SelectedWork() {
               prefetch={false}
               className="sg-work-card"
               ref={setRef}
-              style={{ background: item.bg }}
               onPointerMove={trackCursor}
               aria-label={`${item.title}. ${item.industry}. ${item.tags.join(", ")}. ${item.metric}`}
             >
@@ -231,7 +242,7 @@ function SelectedWork() {
               </span>
             </Link>
           ) : (
-            <div key={item.title} className="sg-work-card sg-work-card--static" ref={setRef} style={{ background: item.bg }}>
+            <div key={item.title} className="sg-work-card sg-work-card--static" ref={setRef}>
               {body}
             </div>
           );
@@ -351,8 +362,9 @@ const EMBED_LEAD = ["Commerce", "Advertising", "Email & CRM", "Cloud & Infrastru
 
 function Architecture() {
   const [ref, seen] = useInView<HTMLDivElement>({ threshold: 0.15 });
+  const [nearRef, near] = useInView<HTMLElement>({ threshold: 0, rootMargin: "800px 0px" });
   return (
-    <section id="about" className="sg-wrap sg-arch" style={{ paddingTop: 40, paddingBottom: 110, scrollMarginTop: 96 }}>
+    <section ref={nearRef} id="about" className="sg-wrap sg-arch" style={{ paddingTop: 40, paddingBottom: 110, scrollMarginTop: 96 }}>
       <div className="sg-arch-grid">
         <div>
           <h2 style={{ fontSize: 15, fontWeight: 500, color: C.accent, letterSpacing: "0.04em", margin: 0 }}>ARCHITECTURE</h2>
@@ -400,7 +412,7 @@ function Architecture() {
             willChange: "transform, opacity",
           }}
         >
-          <WorkflowField />
+          {near ? <WorkflowField /> : <div className="sg-embed-canvas" />}
           <div className="sg-embed-meta">
             <div className="sg-embed-title-row">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={C.accent} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
@@ -480,9 +492,8 @@ function Footer() {
 }
 
 export default function HomeSignal({ reviews }: { reviews: ReviewFeed }) {
-  const root = useReveal<HTMLDivElement>();
   return (
-    <div className="sg" ref={root}>
+    <div className="sg">
       <Nav />
       <Hero />
       <SelectedWork />

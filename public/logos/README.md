@@ -1,7 +1,8 @@
 # Custom platform logos
 
-Drop brand logos here as **SVG** files. They're picked up automatically — no
-code changes needed — on both the Tech Stack page tiles and the homepage
+Drop brand logos here as **SVG** files. They're picked up automatically at the
+next build (restart `npm run dev` to see them locally) — no code changes
+needed — on both the Tech Stack page tiles and the homepage
 "Embedded in your workflow" cluster.
 
 ## How it works

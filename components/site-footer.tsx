@@ -14,17 +14,17 @@
 
 import Link from "next/link";
 import { MD, C } from "@/lib/md";
-import { iconPath } from "@/lib/icons";
+import { PROFILE_ICONS } from "@/lib/profile-icons";
 import { MarkLogo } from "@/components/shared";
 
 // Social profiles with glyphs, single-sourced from the footer's Connect
 // column so a URL change there lands everywhere. Icon slugs resolve via
-// lib/icons.ts. (The About page's "follow the work in public" row imports
+// lib/profile-icons.ts. (The About page's "follow the work in public" row imports
 // this too.)
 export const SOCIALS = (["LinkedIn", "Instagram", "GitHub"] as const).flatMap((label) => {
   const items = MD.footer.cols.find((c) => c.h === "Connect")?.items ?? [];
   const item = items.find((i): i is { label: string; href: string } => typeof i !== "string" && i.label === label);
-  return item ? [{ label, href: item.href, path: iconPath(label.toLowerCase()) }] : [];
+  return item ? [{ label, href: item.href, path: PROFILE_ICONS[label.toLowerCase()] }] : [];
 });
 
 export default function SiteFooter() {
