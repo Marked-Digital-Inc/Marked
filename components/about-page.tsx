@@ -30,13 +30,16 @@
 // The narrative <main> comes first in the DOM so reading/tab order follows
 // content priority; the desktop visual split (mosaic left, narrative right)
 // is restored by explicit grid placement in marked.css. No hooks here, so
-// like book-page.tsx this stays a server component; CountUp/ToolLogo are
-// client children.
+// like book-page.tsx this stays a server component; CountUp is a
+// client child.
 
+import Image from "next/image";
 import Link from "next/link";
 import { MD, C, navHref, WORK, STACK_TOOLS, STACK_CATS } from "@/lib/md";
 import { getInstagramPosts, type IgPost } from "@/lib/instagram";
-import { ArrowIcon, CountUp, MarkLogo, ToolLogo } from "@/components/shared";
+import { ArrowIcon, CountUp, MarkLogo } from "@/components/shared";
+import { ToolLogo } from "@/components/tool-logo";
+import WorkPhoto from "@/components/work-photo";
 import { MobileMenu, NavCta } from "@/components/site-nav";
 import SiteFooter, { SOCIALS } from "@/components/site-footer";
 
@@ -92,24 +95,24 @@ function Foot({ variant }: { variant: "split" | "stack" }) {
 // Case-study art tile. Entries with an `href` link to their case studies; the
 // rest (a client still onboarding, a placeholder) render as plain, non-link
 // tiles until their case studies exist.
-// A tile whose `bg` carries a photograph also gets a bottom scrim
-// (.abt-tile--photo), since its copy sits at the foot of the tile.
+// The photo also gets a bottom scrim (.abt-tile--photo), since the copy sits
+// at the foot of the tile.
 function CaseTile({ item, wide }: { item: (typeof WORK)[number]; wide?: boolean }) {
-  const photo = item.bg.includes("url(");
-  const cls = `abt-tile abt-tile--case${wide ? " abt-tile--wide" : ""}${photo ? " abt-tile--photo" : ""}`;
+  const cls = `abt-tile abt-tile--case${wide ? " abt-tile--wide" : ""} abt-tile--photo`;
   const inner = (
     <>
+      <WorkPhoto photo={item.photo} sizes={wide ? "(max-width: 900px) 420px, 50vw" : "(max-width: 900px) 420px, 33vw"} />
       <div className="abt-case-industry">{item.industry}</div>
       <div className="abt-case-title">{item.title}</div>
       <div className="abt-case-metric">{item.metric}</div>
     </>
   );
   return item.href ? (
-    <Link href={item.href} className={cls} style={{ background: item.bg }}>
+    <Link href={item.href} className={cls}>
       {inner}
     </Link>
   ) : (
-    <div className={cls} style={{ background: item.bg }}>
+    <div className={cls}>
       {inner}
     </div>
   );
@@ -149,8 +152,12 @@ function IgTile({ post, wide }: { post: IgPost; wide?: boolean }) {
 function FounderTile() {
   return (
     <div className="abt-tile abt-tile--wide abt-tile--founder">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/about/founder.jpg" alt="Mark Youash, Managing Director of Marked Digital, at his desk" loading="lazy" />
+      <Image
+        src="/about/founder.jpg"
+        alt="Mark Youash, Managing Director of Marked Digital, at his desk"
+        fill
+        sizes="(max-width: 900px) 320px, 50vw"
+      />
       <div className="abt-founder-cap">
         <span className="abt-founder-role">Managing Director</span>
         <div className="abt-founder-name">Mark Youash</div>

@@ -101,11 +101,11 @@ export default function RootLayout({
             intercept their links on every page and persist across the route
             change it covers. */}
         <CurtainTransition />
-        {/* Google tag (gtag.js). next/script's default "afterInteractive"
-            strategy loads these once the page is interactive — it handles the
-            async loading the raw snippet does by hand. The inline half needs an
-            id so Next can track it. */}
-        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+        {/* Google tag (gtag.js). The library is heavy (~150KB), so it loads
+            when the browser goes idle, after the page itself. The inline half
+            runs earlier and queues the pageview in dataLayer, which the library
+            picks up when it arrives. It needs an id so Next can track it. */}
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
         <Script id="gtag-init" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}

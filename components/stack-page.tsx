@@ -6,7 +6,8 @@
 import React from "react";
 import Link from "next/link";
 import { MD, C, STACK_CATS, STACK_TOOLS, navHref } from "@/lib/md";
-import { ArrowIcon, CountUp, MarkLogo, ToolLogo, useScrollSync } from "@/components/shared";
+import { ArrowIcon, CountUp, MarkLogo, useScrollSync } from "@/components/shared";
+import { ToolLogo } from "@/components/tool-logo";
 import SiteFooter from "@/components/site-footer";
 import { MobileMenu, NavCta } from "@/components/site-nav";
 

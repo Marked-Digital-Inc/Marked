@@ -216,7 +216,9 @@ export type WorkItem = {
    *  it then links nowhere, on the homepage or the About page, and stays off
    *  the About proof list. */
   href?: string;
-  bg: string;
+  /** The card's photo, drawn by components/work-photo.tsx under a dark vignette
+   *  whose two stops are its opacity behind the copy and at the edges. */
+  photo: { src: string; vignette: [number, number]; position?: string };
 };
 
 export const WORK: WorkItem[] = [
@@ -234,7 +236,7 @@ export const WORK: WorkItem[] = [
     // the card's 0.3 shade on top, white text holds at least 11:1 and the green
     // label and metric at least 5:1. Positioned at 70% so the subject stays in
     // frame on narrow, portrait cards.
-    bg: "radial-gradient(75% 65% at 50% 50%, rgba(10,11,10,0.77), rgba(10,11,10,0.5)), url(/work/ontario-education-online/card.webp) 70% center / cover no-repeat, #0A0B0A",
+    photo: { src: "/work/ontario-education-online/card.webp", vignette: [0.77, 0.5], position: "70% center" },
   },
   {
     // Real results, led by our own team — badges mirror the case study hero:
@@ -253,7 +255,7 @@ export const WORK: WorkItem[] = [
     // holds at least 11:1 and the green label and metric at least 5:1.
     // Positioned at 70% so narrow, portrait cards show the lit coastline
     // rather than open sea.
-    bg: "radial-gradient(75% 65% at 50% 50%, rgba(10,11,10,0.66), rgba(10,11,10,0.42)), url(/work/roadpost/earth-at-night.jpg) 70% center / cover no-repeat, #0A0B0A",
+    photo: { src: "/work/roadpost/earth-at-night.jpg", vignette: [0.66, 0.42], position: "70% center" },
   },
   {
     // Real engagement. Badges mirror the case study hero: the move in its H1,
@@ -271,7 +273,7 @@ export const WORK: WorkItem[] = [
     // at least 10:1 and the green label and metric at least 4.5:1 over the
     // brightest part of the photo. Retune both stops together if the photo
     // changes.
-    bg: "radial-gradient(75% 65% at 50% 50%, rgba(10,11,10,0.82), rgba(10,11,10,0.62)), url(/work/casa-nina-flamingo/home-hero.jpg) center / cover no-repeat, #0A0B0A",
+    photo: { src: "/work/casa-nina-flamingo/home-hero.jpg", vignette: [0.82, 0.62] },
   },
   {
     // Real client, still onboarding: no case study yet, so no href and the card
@@ -285,7 +287,7 @@ export const WORK: WorkItem[] = [
     // with the card's 0.3 shade on top, white text holds at least 9:1 and the
     // green label and metric at least 4.9:1 over the bright laptop screen.
     // The photo is 1024×512, so it's soft on wide, high-density screens.
-    bg: "radial-gradient(75% 65% at 50% 50%, rgba(10,11,10,0.86), rgba(10,11,10,0.66)), url(/work/ascentevms/card.jpg) center / cover no-repeat, #0A0B0A",
+    photo: { src: "/work/ascentevms/card.jpg", vignette: [0.86, 0.66] },
   },
   {
     // Placeholder, not a real engagement: no href, so it links nowhere.
@@ -297,7 +299,7 @@ export const WORK: WorkItem[] = [
     // 0.62 at the edges, the same stops as Casa Nina's: both photos are bright
     // daylight shots with a pale sky. Retune both stops together if the photo
     // changes.
-    bg: "radial-gradient(75% 65% at 50% 50%, rgba(10,11,10,0.82), rgba(10,11,10,0.62)), url(/work/rr-renovations/card.webp) center / cover no-repeat, #0A0B0A",
+    photo: { src: "/work/rr-renovations/card.webp", vignette: [0.82, 0.62] },
   },
 ];
 

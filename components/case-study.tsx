@@ -30,7 +30,8 @@
 import React from "react";
 import Link from "next/link";
 import { MD, C, STACK_TOOLS, navHref } from "@/lib/md";
-import { ArrowIcon, MarkLogo, ToolLogo, useScrollSync } from "@/components/shared";
+import { ArrowIcon, MarkLogo, useScrollSync } from "@/components/shared";
+import { ToolLogo } from "@/components/tool-logo";
 import SiteFooter from "@/components/site-footer";
 import ShowAll from "@/components/show-all";
 import Reviews from "@/components/home-reviews";
@@ -205,11 +206,11 @@ function CountStat({
     };
   }, [value, duration]);
 
+  const format = (n: number) =>
+    prefix + n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
   return (
-    <span ref={ref}>
-      {prefix}
-      {(shown ?? value).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
-      {suffix}
+    <span ref={ref} className="oeo-count" data-final={format(value)}>
+      {format(shown ?? value)}
     </span>
   );
 }
