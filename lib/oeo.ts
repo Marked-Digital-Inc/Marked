@@ -487,14 +487,23 @@ export const OEO: CaseStudy = {
       { name: "Reviews", type: "SOCIAL PROOF", thumb: "list", image: "/work/ontario-education-online/reviews.jpg", href: "https://ontarioeducationonline.ca/pages/reviews" },
       { name: "Inside the virtual classroom", type: "COURSE TOUR", thumb: "dark", image: "/work/ontario-education-online/virtual-classroom.jpg", href: "https://ontarioeducationonline.ca/pages/virtual-classroom" },
     ],
-    // PLACEHOLDER: swap for real captures of the legacy and rebuilt page.
+    // The same course, Grade 12 Chemistry, on both templates, captured from the
+    // live store on 23 Dec 2026. The store still has the legacy template:
+    // add ?view=default to a course URL to see it, ?view=enhanced-pdp for the
+    // rebuilt one. Both start just below the shared header. Desktop is 1280×919
+    // CSS px; mobile is what's left of a 390×844 screen, 390×737. The slider
+    // takes those shapes (.oeo-compare--shots in marked.css), so recapture at
+    // the same sizes. The divider starts in the gap beside the legacy cover.
     compare: {
       label: "BEFORE / AFTER · COURSE PAGE REBUILD",
       caption: "DRAG TO COMPARE: LEGACY COURSE PAGE VS. REBUILT ENROL-FIRST TEMPLATE",
-      beforeImage: undefined,
-      afterImage: undefined,
-      beforeAlt: "The legacy course page, before the rebuild",
-      afterAlt: "The rebuilt enrol-first course page",
+      beforeImage: "/work/ontario-education-online/course-before.webp",
+      afterImage: "/work/ontario-education-online/course-after.webp",
+      beforeImageMobile: "/work/ontario-education-online/course-before-mobile.webp",
+      afterImageMobile: "/work/ontario-education-online/course-after-mobile.webp",
+      start: 54,
+      beforeAlt: "The legacy Grade 12 Chemistry course page: a large course cover beside or above the title and price",
+      afterAlt: "The rebuilt Grade 12 Chemistry course page: course facts, student rating and teacher, with the price and an Enrol Now button in view",
     },
   },
 

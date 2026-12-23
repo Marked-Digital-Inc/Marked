@@ -1001,20 +1001,30 @@ function Thumb({ page }: { page: PageBuild }) {
   }
 }
 
+function CompareShot({ src, mobile, alt }: { src: string; mobile?: string; alt: string }) {
+  return (
+    <picture>
+      {mobile ? <source media="(max-width: 720px)" srcSet={mobile} /> : null}
+      <img src={src} alt={alt} loading="lazy" decoding="async" draggable={false} />
+    </picture>
+  );
+}
+
 function Compare({ c }: { c: NonNullable<CaseStudyData["shipped"]["compare"]> }) {
   const ref = React.useRef<HTMLDivElement | null>(null);
   const onSplit = (e: React.FormEvent<HTMLInputElement>) => {
     ref.current?.style.setProperty("--split", `${e.currentTarget.value}%`);
   };
+  const start = c.start ?? 50;
+  const shots = c.beforeImage && c.afterImage ? " oeo-compare--shots" : "";
   return (
     <div data-rev style={{ marginTop: 70 }}>
       <Label>{c.label}</Label>
-      <div className="oeo-compare" ref={ref}>
+      <div className={"oeo-compare" + shots} ref={ref} style={{ "--split": `${start}%` } as React.CSSProperties}>
         {/* BEFORE: the cluttered legacy page */}
         <div className="oeo-compare-layer oeo-compare-before">
           {c.beforeImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={c.beforeImage} alt={c.beforeAlt} />
+            <CompareShot src={c.beforeImage} mobile={c.beforeImageMobile} alt={c.beforeAlt} />
           ) : (
             <>
               <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -1045,8 +1055,7 @@ function Compare({ c }: { c: NonNullable<CaseStudyData["shipped"]["compare"]> })
         {/* AFTER: the rebuilt template, revealed by the divider */}
         <div className="oeo-compare-layer oeo-compare-after" style={{ gap: 14 }}>
           {c.afterImage ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={c.afterImage} alt={c.afterAlt} />
+            <CompareShot src={c.afterImage} mobile={c.afterImageMobile} alt={c.afterAlt} />
           ) : (
             <>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -1080,7 +1089,7 @@ function Compare({ c }: { c: NonNullable<CaseStudyData["shipped"]["compare"]> })
           min="0"
           max="100"
           step="0.1"
-          defaultValue="50"
+          defaultValue={start}
           onInput={onSplit}
           aria-label="Compare before and after"
         />
